@@ -1,5 +1,6 @@
 required:
   feature:
+    rules: "cross-package tests for active verdicts"
     policy: "policy judgment framework (authentication, authorization, IP blocking)"
     state: "state transition framework (Machine, transition guards)"
     approve: "approval workflow framework (multi-step, Flow)"
