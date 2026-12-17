@@ -5,8 +5,8 @@ package policy
 import "reflect"
 
 // isNilValue reports whether v is nil or a typed nil (pointer, map, slice,
-// interface, func or chan). A ContextFunc that stores a nil *Claims in
-// RequestContext.User makes `user == nil` false, so IsAuthenticated,
+// interface, func or chan). Storing a nil *Claims in
+// an interface makes `user == nil` false, so IsAuthenticated,
 // IsInRole and IsOwner use this instead.
 func isNilValue(v any) bool {
 	if v == nil {

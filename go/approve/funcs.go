@@ -22,10 +22,6 @@ in:
 in:
   budget: "*Budget"
 `},
-	"IsCEOOverride": {Fn: IsCEOOverride, Usage: `
-in:
-  approver-role: string
-`},
 	"IsDirectManager": {Fn: IsDirectManager, Usage: `
 in:
   org-tree: OrgTree

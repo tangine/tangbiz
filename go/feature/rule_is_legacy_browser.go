@@ -6,9 +6,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // IsLegacyBrowser is a rule: +1 when the input legacy-browser is true, -1
 // otherwise. legacy-browser is optional — missing counts as false (evidence
-// nil); a non-bool value is -1 with the input error as evidence. Flags wires
-// it to the user's attributes:
-// InSpec{Name: "legacy-browser", Path: []string{"attributes", "legacy_browser"}}.
+// nil); a non-bool value is -1 with the input error as evidence.
 func IsLegacyBrowser(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	return flagEnabled(ctx, backing, "legacy-browser")
 }

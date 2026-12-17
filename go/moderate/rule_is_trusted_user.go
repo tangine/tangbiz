@@ -9,8 +9,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // anywhere in backing (TANGO 기준 clause or Go .With); without one it is the
 // input min-score (also accepted as the typed Spec TrustScoreSpec). Both
 // numbers accept float64, int64 or int. A missing or mistyped input is -1
-// with the input error as evidence. With Moderator, bind trust-score to the
-// author: InSpec{Name: "trust-score", Path: []string{"author", "TrustScore"}}.
+// with the input error as evidence.
 func IsTrustedUser(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	return meetsMinimum(ctx, backing, "trust-score", "min-score", func(s *TrustScoreSpec) float64 { return s.MinScore })
 }

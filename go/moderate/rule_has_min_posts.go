@@ -9,8 +9,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // anywhere in backing (TANGO 기준 clause or Go .With); without one it is the
 // input min-posts (also accepted as the typed Spec MinPostsSpec). Both
 // numbers accept int64 (TANGO literals), int or float64. A missing or
-// mistyped input is -1 with the input error as evidence. With Moderator, bind
-// post-count to the author: InSpec{Name: "post-count", Path: []string{"author", "PostCount"}}.
+// mistyped input is -1 with the input error as evidence.
 func HasMinPosts(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	return meetsMinimum(ctx, backing, "post-count", "min-posts", func(s *MinPostsSpec) float64 { return float64(s.MinPosts) })
 }

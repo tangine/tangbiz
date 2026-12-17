@@ -9,6 +9,29 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // a typed *MemberSpec, min-quantity from a typed *BulkOrderSpec, when one is
 // attached.
 var Funcs = toulmin.Registry{
+	"CalculateDiscount": {Fn: CalculateDiscount, Usage: `
+in:
+  base-price: float64
+  discount: "*DiscountSpec"
+out:
+  item: map[string]any
+`},
+	"SumDiscounts": {Fn: SumDiscounts, Usage: `
+in:
+  items: "[]any"
+out:
+  total: float64
+  applied: "[]*DiscountSpec"
+`},
+	"CapDiscount": {Fn: CapDiscount, Usage: `
+in:
+  base-price: float64
+  total: float64
+  cap: float64
+out:
+  discount: float64
+  final: float64
+`},
 	"HasCoupon": {Fn: HasCoupon, Usage: `
 in:
   base-price: float64

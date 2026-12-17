@@ -2,15 +2,14 @@ required:
   feature:
     rules: "cross-package tests for active verdicts"
     policy: "policy judgment framework (authentication, authorization, IP blocking)"
-    state: "state transition framework (Machine, transition guards)"
-    approve: "approval workflow framework (multi-step, Flow)"
+    state: "state transition guards"
+    approve: "approval conditions"
     price: "price judgment framework (discounts, coupons, promotions)"
     feature: "feature flag framework (rollout, toggle, percentage)"
     moderate: "content moderation framework (hate speech, spam, NSFW)"
   type:
-    model: "domain struct (Claim, Ground, Rule, Node, Graph)"
+    model: "domain data and registry"
     engine: "core evaluation logic"
     util: "shared utility"
     rule: "individual judgment rule function"
     interface: "Go interface definition"
-    adapter: "HTTP middleware adapter (net/http)"

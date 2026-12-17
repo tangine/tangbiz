@@ -10,7 +10,7 @@ import (
 )
 
 // numArg reads the required input name as a number. TANGO numeric literals
-// arrive as int64; Go callers and the Pricer context pass float64 (base
+// arrive as int64; Go callers pass float64 (base
 // price) or int (quantity). Anything else, nil included, is an error, and so
 // is NaN or ±Inf (every comparison with NaN is false).
 func numArg(ctx toulmin.Context, backing toulmin.Backing, name string) (float64, error) {

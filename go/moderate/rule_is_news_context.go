@@ -6,8 +6,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 
 // IsNewsContext is a rule: +1 when the input channel-type is "news", -1
 // otherwise. A missing or non-string channel-type is -1 with the input error
-// as evidence. With Moderator, bind it to the channel:
-// InSpec{Name: "channel-type", Path: []string{"channel", "Type"}}.
+// as evidence.
 func IsNewsContext(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	return matchesInput(ctx, backing, toulmin.Arg[string], "channel-type", "news")
 }

@@ -10,7 +10,7 @@ import (
 )
 
 // numArg reads the required input name as a number. TANGO numeric literals
-// arrive as int64; Go callers and the Flow context pass float64 (amount) or
+// arrive as int64; Go callers pass float64 (amount) or
 // int (approver level). Anything else, nil included, is an error, and so is
 // NaN or ±Inf: every comparison with NaN is false, so "amount > max" would
 // let a NaN amount pass as small.
