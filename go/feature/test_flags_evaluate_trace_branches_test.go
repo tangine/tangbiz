@@ -49,14 +49,8 @@ func TestFlags_EvaluateTrace_Branches(t *testing.T) {
 		flags.Register("empty", g)
 
 		result, err := flags.EvaluateTrace("empty", &UserContext{})
-		if err != nil {
-			t.Fatalf("unexpected error: %v", err)
-		}
-		if result.Enabled {
-			t.Error("expected disabled for empty graph")
-		}
-		if result.Verdict != -1 {
-			t.Errorf("expected verdict -1, got %v", result.Verdict)
+		if err == nil || result != nil {
+			t.Fatal("empty graph must return an error")
 		}
 	})
 

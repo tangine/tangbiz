@@ -2,21 +2,17 @@
 //ff:what Evaluate: 전체 흐름 판정 (모든 단계 통과해야 승인)
 package approve
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
-
 // Evaluate runs all steps sequentially. All steps must pass (verdict > 0).
-// Stops at the first failing step. Each required condition needs its own step
-// because the engine omits inactive warrants from the results.
+// Stops at the first failing step. Each independent claim is a separate step.
 func (f *Flow) Evaluate(req *ApprovalRequest, ctxBuilder StepContextFunc) (*FlowResult, error) {
 	result := &FlowResult{Approved: true}
 	for _, step := range f.steps {
 		stepCtx := ctxBuilder(step.Name)
 		ctx := buildApproveContext(req, stepCtx)
-		results, err := step.Graph.Evaluate(ctx, toulmin.EvalOption{Trace: true})
+		verdict, _, trace, err := step.Graph.EvaluateTrace(ctx)
 		if err != nil {
 			return nil, err
 		}
-		verdict, trace := stepVerdict(results)
 		result.Steps = append(result.Steps, StepResult{
 			Name:    step.Name,
 			Verdict: verdict,

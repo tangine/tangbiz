@@ -37,11 +37,8 @@ func TestFlags_IsEnabled_Branches(t *testing.T) {
 		flags.Register("empty", g)
 
 		enabled, err := flags.IsEnabled("empty", &UserContext{})
-		if err != nil {
-			t.Fatalf("unexpected error: %v", err)
-		}
-		if enabled {
-			t.Error("expected disabled for empty graph")
+		if err == nil || enabled {
+			t.Fatal("empty graph must return an error")
 		}
 	})
 }

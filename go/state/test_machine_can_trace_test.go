@@ -12,10 +12,10 @@ func TestMachine_CanTrace(t *testing.T) {
 	m := NewMachine()
 
 	g := toulmin.NewGraph("proposal:accept")
-	g.Rule(IsCurrentState).
+	w := g.Rule(IsCurrentState).
 		With(toulmin.InSpec{Name: "from", Path: []string{"from"}}).
 		With(toulmin.InSpec{Name: "current-state", Path: []string{"currentState"}})
-	g.Rule(isAuth)
+	g.Except(func(ctx toulmin.Context, b toulmin.Backing) (float64, any) { v, e := isAuth(ctx, b); return -v, e }).Attacks(w)
 
 	m.Add("pending", "accept", "accepted", g)
 

@@ -12,10 +12,9 @@ func (m *Machine) Can(req *TransitionRequest, tctx *TransitionContext) (float64,
 		return -1, fmt.Errorf("no transition registered for %s:%s", req.From, req.Event)
 	}
 	ctx := buildStateContext(req, tctx)
-	results, err := t.graph.Evaluate(ctx)
+	verdict, _, err := t.graph.Evaluate(ctx)
 	if err != nil {
 		return -1, err
 	}
-	verdict, _ := transitionVerdict(results)
 	return verdict, nil
 }

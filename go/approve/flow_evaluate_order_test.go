@@ -11,8 +11,12 @@ import (
 func TestFlowEvaluateOrder(t *testing.T) {
 	check := func(roleFirst bool) {
 		g := toulmin.NewGraph("expense")
+		var role *toulmin.Rule
 		addRole := func() {
-			g.Rule(HasApprovalRole).
+			role = g.Except(func(ctx toulmin.Context, b toulmin.Backing) (float64, any) {
+				v, e := HasApprovalRole(ctx, b)
+				return -v, e
+			}).
 				With(toulmin.InSpec{Name: "approver-role", Path: []string{"approverRole"}}).
 				With(&ApproverSpec{Role: "manager"})
 		}
@@ -25,6 +29,7 @@ func TestFlowEvaluateOrder(t *testing.T) {
 		if !roleFirst {
 			addRole()
 		}
+		role.Attacks(budget)
 		g.Counter(IsBudgetFrozen).
 			With(toulmin.InSpec{Name: "budget", Path: []string{"budget"}}).
 			Attacks(budget)
@@ -37,7 +42,7 @@ func TestFlowEvaluateOrder(t *testing.T) {
 			t.Fatal(err)
 		}
 		if result.Approved || len(result.Steps) != 1 || result.Steps[0].Verdict != 0 || len(result.Steps[0].Trace) != 3 {
-			t.Errorf("roleFirst=%v got %+v, want rejection with both warrants and the counter traced", roleFirst, result)
+			t.Errorf("roleFirst=%v got %+v, want rejection with one claim and both objections traced", roleFirst, result)
 		}
 	}
 	check(true)

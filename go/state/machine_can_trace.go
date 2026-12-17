@@ -4,8 +4,6 @@ package state
 
 import (
 	"fmt"
-
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // CanTrace evaluates the transition with full trace.
@@ -16,11 +14,10 @@ func (m *Machine) CanTrace(req *TransitionRequest, tctx *TransitionContext) (*Tr
 		return nil, fmt.Errorf("no transition registered for %s:%s", req.From, req.Event)
 	}
 	ctx := buildStateContext(req, tctx)
-	results, err := t.graph.Evaluate(ctx, toulmin.EvalOption{Trace: true})
+	verdict, _, trace, err := t.graph.EvaluateTrace(ctx)
 	if err != nil {
 		return nil, err
 	}
-	verdict, trace := transitionVerdict(results)
 	return &TraceResult{
 		Verdict: verdict,
 		From:    t.from,

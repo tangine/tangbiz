@@ -11,10 +11,9 @@ func (f *Flags) IsEnabled(name string, uctx *UserContext) (bool, error) {
 		return false, fmt.Errorf("feature not registered: %s", name)
 	}
 	ctx := buildFeatureContext(name, uctx)
-	results, err := g.Evaluate(ctx)
+	verdict, _, err := g.Evaluate(ctx)
 	if err != nil {
 		return false, err
 	}
-	verdict, _ := flagVerdict(results)
 	return verdict > 0, nil
 }

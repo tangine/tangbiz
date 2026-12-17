@@ -15,14 +15,13 @@ func Guard(g *toulmin.Graph, ctxFn ContextFunc) func(http.Handler) http.Handler 
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			reqCtx := ctxFn(r)
 			ctx := buildPolicyContext(reqCtx)
-			results, err := g.Evaluate(ctx)
+			verdict, _, err := g.Evaluate(ctx)
 			if err != nil {
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusInternalServerError)
 				w.Write([]byte(`{"error":"policy evaluation failed"}`))
 				return
 			}
-			verdict, _ := policyVerdict(results)
 			if verdict <= 0 {
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusForbidden)

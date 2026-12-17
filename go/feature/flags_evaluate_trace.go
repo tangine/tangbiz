@@ -4,8 +4,6 @@ package feature
 
 import (
 	"fmt"
-
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
 )
 
 // EvaluateTrace returns the feature evaluation result with trace.
@@ -15,11 +13,10 @@ func (f *Flags) EvaluateTrace(name string, uctx *UserContext) (*FeatureResult, e
 		return nil, fmt.Errorf("feature not registered: %s", name)
 	}
 	ctx := buildFeatureContext(name, uctx)
-	results, err := g.Evaluate(ctx, toulmin.EvalOption{Trace: true})
+	verdict, _, trace, err := g.EvaluateTrace(ctx)
 	if err != nil {
 		return nil, err
 	}
-	verdict, trace := flagVerdict(results)
 	return &FeatureResult{
 		Name:    name,
 		Enabled: verdict > 0,

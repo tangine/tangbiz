@@ -16,11 +16,12 @@ func TestFlow_AllPassed(t *testing.T) {
 		With(toulmin.InSpec{Name: "org-tree", Path: []string{"orgTree"}}).
 		With(toulmin.InSpec{Name: "approver-id", Path: []string{"approverID"}}).
 		With(toulmin.InSpec{Name: "requester-id", Path: []string{"requesterID"}})
-	g.Rule(IsUnderBudget).
+	budget := toulmin.NewGraph("expense:budget")
+	budget.Rule(IsUnderBudget).
 		With(toulmin.InSpec{Name: "amount", Path: []string{"amount"}}).
 		With(toulmin.InSpec{Name: "budget", Path: []string{"budget"}})
 
-	f := NewFlow("expense").AddStep("manager", g)
+	f := NewFlow("expense").AddStep("manager", g).AddStep("budget", budget)
 
 	req := &ApprovalRequest{Amount: 5000, RequesterID: "emp-1"}
 	result, err := f.Evaluate(req, func(step string) *ApprovalContext {

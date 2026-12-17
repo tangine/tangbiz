@@ -16,20 +16,19 @@ func GuardDebug(g *toulmin.Graph, ctxFn ContextFunc) func(http.Handler) http.Han
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			reqCtx := ctxFn(r)
 			ctx := buildPolicyContext(reqCtx)
-			results, err := g.Evaluate(ctx, toulmin.EvalOption{Trace: true})
+			verdict, _, trace, err := g.EvaluateTrace(ctx)
 			if err != nil {
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusInternalServerError)
 				w.Write([]byte(`{"error":"policy evaluation failed"}`))
 				return
 			}
-			if len(results) == 0 {
+			if len(trace) == 0 || !trace[0].Activated {
 				w.Header().Set("Content-Type", "application/json")
 				w.WriteHeader(http.StatusForbidden)
 				w.Write([]byte(`{"error":"forbidden"}`))
 				return
 			}
-			verdict, trace := policyVerdict(results)
 			w.Header().Set("X-Policy-Verdict", formatVerdict(verdict))
 			w.Header().Set("X-Policy-Trace", formatTrace(trace))
 			if verdict <= 0 {

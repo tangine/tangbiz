@@ -37,24 +37,15 @@ func TestFlowEvaluate(t *testing.T) {
 		}
 	})
 
-	t.Run("no results defaults verdict to -1 and rejects", func(t *testing.T) {
+	t.Run("empty graph is invalid", func(t *testing.T) {
 		g := toulmin.NewGraph("expense:empty")
 		f := NewFlow("expense").AddStep("manager", g)
 		req := &ApprovalRequest{Amount: 100}
 		result, err := f.Evaluate(req, func(step string) *ApprovalContext {
 			return &ApprovalContext{}
 		})
-		if err != nil {
-			t.Fatalf("unexpected error: %v", err)
-		}
-		if result.Approved {
-			t.Error("expected rejected when the step graph produces no results")
-		}
-		if len(result.Steps) != 1 {
-			t.Fatalf("len(Steps) = %d, want 1", len(result.Steps))
-		}
-		if result.Steps[0].Verdict != -1 {
-			t.Errorf("Steps[0].Verdict = %v, want -1", result.Steps[0].Verdict)
+		if err == nil || result != nil {
+			t.Fatal("empty graph must return an error")
 		}
 	})
 }

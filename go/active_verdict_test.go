@@ -1,5 +1,5 @@
 //ff:func feature=rules type=engine control=sequence
-//ff:what TestActiveVerdict — 두 번째 활성 판정이 반박되면 일반·추적 평가가 모두 거부하는지 확인
+//ff:what TestActiveVerdict — 단일 주장이 반박되면 일반·추적 평가가 모두 거부하는지 확인
 package tangobiz
 
 import (
@@ -16,9 +16,10 @@ import (
 
 func TestActiveVerdict(t *testing.T) {
 	graph := toulmin.NewGraph("two")
-	graph.Rule(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil })
+	partial := graph.Rule(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil })
 	disputed := graph.Rule(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil })
-	graph.Counter(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil }).Attacks(disputed)
+	partial.Attacks(disputed, 0.5)
+	graph.Counter(func(toulmin.Context, toulmin.Backing) (float64, any) { return 1, nil }).Attacks(disputed, 0.5)
 
 	request := func(*http.Request) *policy.RequestContext { return &policy.RequestContext{} }
 	next := http.HandlerFunc(func(http.ResponseWriter, *http.Request) { t.Error("allowed a disputed policy") })

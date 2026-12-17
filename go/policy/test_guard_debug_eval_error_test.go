@@ -1,5 +1,5 @@
 //ff:func feature=policy type=engine control=sequence
-//ff:what TestGuardDebug_Branches — tests GuardDebug returns 500 on graph evaluation error (cyclic defeats) and 403 when no results
+//ff:what TestGuardDebug_Branches — tests GuardDebug returns 500 on graph evaluation error (cyclic defeats) and 500 when empty graph
 package policy
 
 import (
@@ -31,7 +31,7 @@ func TestGuardDebug_Branches(t *testing.T) {
 		}
 	})
 
-	t.Run("no results", func(t *testing.T) {
+	t.Run("empty graph", func(t *testing.T) {
 		g := toulmin.NewGraph("test:debug-empty")
 
 		handler := GuardDebug(g, buildTestCtxFn(&testUser{ID: "u1"}, "10.0.0.1", nil))(okHandler)
@@ -40,8 +40,8 @@ func TestGuardDebug_Branches(t *testing.T) {
 		req := httptest.NewRequest("GET", "/debug", nil)
 		handler.ServeHTTP(w, req)
 
-		if w.Code != 403 {
-			t.Errorf("expected 403 for empty results, got %d", w.Code)
+		if w.Code != 500 {
+			t.Errorf("expected 500 for empty results, got %d", w.Code)
 		}
 	})
 }

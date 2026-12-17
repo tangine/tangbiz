@@ -20,10 +20,7 @@ func TestMachine_Can_EmptyGraph(t *testing.T) {
 	ctx := &TransitionContext{CurrentState: "pending"}
 
 	verdict, err := m.Can(req, ctx)
-	if err != nil {
-		t.Fatalf("unexpected error: %v", err)
-	}
-	if verdict != -1 {
-		t.Errorf("expected verdict -1 for empty graph, got %f", verdict)
+	if err == nil || verdict > 0 {
+		t.Fatal("empty graph must return an error")
 	}
 }

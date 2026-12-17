@@ -2,29 +2,17 @@
 //ff:what Evaluate: 할인 판정 + 합산 + cap 적용 + 최종 가격
 package price
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
-
 // Evaluate runs the discount graph and computes the final price.
 func (p *Pricer) Evaluate(req *PurchaseRequest, pctx *PriceContext) (*PriceResult, error) {
 	ctx := buildPriceContext(req, pctx)
-	results, err := p.graph.Evaluate(ctx, toulmin.EvalOption{Trace: true})
+	verdict, evidence, allTrace, err := p.graph.EvaluateTrace(ctx)
 	if err != nil {
 		return nil, err
 	}
 	var applied []*DiscountSpec
-	var allTrace []toulmin.TraceEntry
 	totalDiscount := 0.0
-
-	for _, r := range results {
-		if len(r.Trace) > 0 {
-			allTrace = append(allTrace, r.Trace...)
-		}
-		db, ok := r.Evidence.(*DiscountSpec)
-		if r.Verdict <= 0 || !ok || db == nil {
-			continue
-		}
-		discount := calcDiscount(req.BasePrice, db)
-		totalDiscount += discount
+	if db, ok := evidence.(*DiscountSpec); verdict > 0 && ok && db != nil {
+		totalDiscount = calcDiscount(req.BasePrice, db)
 		applied = append(applied, db)
 	}
 

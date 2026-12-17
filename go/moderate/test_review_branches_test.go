@@ -39,17 +39,8 @@ func TestReview_Branches(t *testing.T) {
 		ctx := &ContentContext{Author: &Author{}, Channel: &Channel{}}
 
 		result, err := mod.Review(content, ctx)
-		if err != nil {
-			t.Fatalf("unexpected error: %v", err)
-		}
-		if result.Action != ActionBlock {
-			t.Errorf("expected block, got %s", result.Action)
-		}
-		if result.Allowed {
-			t.Error("expected not allowed")
-		}
-		if result.Verdict != -1 {
-			t.Errorf("expected verdict -1, got %v", result.Verdict)
+		if err == nil || result != nil {
+			t.Fatal("empty graph must return an error")
 		}
 	})
 
