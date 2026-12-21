@@ -1,6 +1,6 @@
 module github.com/toulminhq/tangobiz/go
 
-go 1.27.4
+go 1.27.5
 
 require github.com/toulminhq/toulmin/go v0.0.0
 

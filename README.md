@@ -18,7 +18,7 @@ Use a fresh context per order. Supply eligible coupons yourself. The coupon rule
 
 ## Run the Go tests
 
-Use Go 1.27.4 and Git. Start in an empty directory. The [module](go/go.mod) resolves Toulmin through a local replacement, so keep the two repositories side by side.
+Use Go 1.27.5 and Git. Start in an empty directory. The [module](go/go.mod) resolves Toulmin through a local replacement, so keep the two repositories side by side.
 
 ```sh
 git clone https://github.com/toulminhq/toulmin.git
