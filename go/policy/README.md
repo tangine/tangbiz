@@ -1,11 +1,11 @@
 # policy
 
-[Executable TANGO workflow](../../tango/bizdemo/Policy.tango.md)
+[실행 가능한 TANGO 업무](../../tango/bizdemo/Policy.tango.md)
 
-Supply authenticated identity and roles from the host. Map the result to HTTP in the caller.
+호스트가 인증한 신원과 역할을 전달합니다. 호출자가 결과를 HTTP 응답으로 변환합니다.
 
-## Registered functions
+## 등록 함수
 
 `HasHeader`, `IsAuthenticated`, `IsIPInList`, `IsInRole`, `IsOwner`, `IsRateLimited`
 
-See [Funcs](funcs.go) for the input and output bindings. With the TANGO CLI and sibling modules in `go.work`, run `go test -v -count=1 -run TestExamples .` from `tangobiz/go` to check, generate and execute all six workflows.
+입출력 연결은 [Funcs](funcs.go)를 참조하세요. TANGO CLI를 설치하고 `go.work`에 형제 모듈을 포함한 뒤 `tangobiz/go`에서 `go test -v -count=1 -run TestExamples .`을 실행하면 여섯 업무를 모두 검사하고 생성해 실행합니다.

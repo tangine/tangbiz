@@ -1,11 +1,11 @@
 # feature
 
-[Executable TANGO workflow](../../tango/bizdemo/Feature.tango.md)
+[실행 가능한 TANGO 업무](../../tango/bizdemo/Feature.tango.md)
 
-Supply beta membership and legacy browser detection as facts. The example declares a static flag.
+베타 회원 여부와 구형 브라우저 감지 결과를 근거로 전달합니다. 예제는 정적 플래그를 선언합니다.
 
-## Registered functions
+## 등록 함수
 
 `IsBetaUser`, `IsInternalStaff`, `IsRegion`, `HasAttribute`, `IsLegacyBrowser`, `IsUserInPercentage`
 
-See [Funcs](funcs.go) for the input and output bindings. With the TANGO CLI and sibling modules in `go.work`, run `go test -v -count=1 -run TestExamples .` from `tangobiz/go` to check, generate and execute all six workflows.
+입출력 연결은 [Funcs](funcs.go)를 참조하세요. TANGO CLI를 설치하고 `go.work`에 형제 모듈을 포함한 뒤 `tangobiz/go`에서 `go test -v -count=1 -run TestExamples .`을 실행하면 여섯 업무를 모두 검사하고 생성해 실행합니다.

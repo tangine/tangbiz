@@ -1,11 +1,11 @@
 # moderate
 
-[Executable TANGO workflow](../../tango/bizdemo/Moderate.tango.md)
+[실행 가능한 TANGO 업무](../../tango/bizdemo/Moderate.tango.md)
 
-Supply a working `Classifier` with finite scores. `ClassificationExceeds` compares one category strictly above its threshold. A classifier error yields a negative verdict with error evidence, so check availability before relying on a blocking rule.
+유한한 점수를 반환하는 `Classifier`가 필요합니다. `ClassificationExceeds`는 한 범주의 점수가 임계값을 초과할 때만 성립합니다. 분류기 오류 시 부정 판정과 함께 오류 근거를 반환하므로 차단 규칙에 사용하기 전에 분류기가 작동하는지 확인합니다.
 
-## Registered functions
+## 등록 함수
 
 `ClassificationExceeds`, `IsVerifiedUser`, `IsTrustedUser`, `IsNewsContext`, `IsEducational`, `IsAdultChannel`, `HasMinPosts`
 
-See [Funcs](funcs.go) for the input and output bindings. With the TANGO CLI and sibling modules in `go.work`, run `go test -v -count=1 -run TestExamples .` from `tangobiz/go` to check, generate and execute all six workflows.
+입출력 연결은 [Funcs](funcs.go)를 참조하세요. TANGO CLI를 설치하고 `go.work`에 형제 모듈을 포함한 뒤 `tangobiz/go`에서 `go test -v -count=1 -run TestExamples .`을 실행하면 여섯 업무를 모두 검사하고 생성해 실행합니다.
