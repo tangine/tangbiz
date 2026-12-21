@@ -46,6 +46,10 @@ go test -count=1 -v -run '^TestExamples$' .
 
 The integration test generates Go from the examples and executes the workflow tests. It skips when the CLI or Go workspace is missing. Check for a PASS line for TestExamples.
 
+## Contributors
+
+[Park Jun Woo](https://github.com/park-jun-woo) leads design and development. [OpenAI Codex](https://github.com/codex) contributed to the implementation and documentation.
+
 ## License
 
 [MIT](LICENSE). See [NOTICE](NOTICE) for dependency attribution.
