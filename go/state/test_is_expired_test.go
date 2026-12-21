@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsExpired(t *testing.T) {
@@ -21,8 +21,8 @@ func TestIsExpired(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			b := &ExpirySpec{ExpiresAt: tt.exp}
-			ctx := toulmin.NewContext()
-			got, _ := IsExpired(ctx, toulmin.Backing{b})
+			ctx := tangine.NewContext()
+			got, _ := IsExpired(ctx, tangine.Backing{b})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

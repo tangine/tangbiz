@@ -5,7 +5,7 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsIPInList(t *testing.T) {
@@ -24,9 +24,9 @@ func TestIsIPInList(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("clientIP", tt.ip)
-			backing := toulmin.Backing{toulmin.InSpec{Name: "client-ip", Path: []string{"clientIP"}}, tt.list}
+			backing := tangine.Backing{tangine.InSpec{Name: "client-ip", Path: []string{"clientIP"}}, tt.list}
 			got, _ := IsIPInList(ctx, backing)
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)

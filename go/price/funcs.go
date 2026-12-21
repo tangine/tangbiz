@@ -1,14 +1,14 @@
 //ff:type feature=price type=model
-//ff:what Funcs — price 패키지의 TANGO 호출 함수 (할인 rule)
+//ff:what Funcs — price 패키지의 TANGDOWN 호출 함수 (할인 rule)
 package price
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
+// Funcs lists the functions TANGDOWN documents may call from this package.
 // discount is also taken from a typed *DiscountSpec, level and discount from
 // a typed *MemberSpec, min-quantity from a typed *BulkOrderSpec, when one is
 // attached.
-var Funcs = toulmin.Registry{
+var Funcs = tangine.Registry{
 	"CalculateDiscount": {Fn: CalculateDiscount, Usage: `
 in:
   base-price: float64

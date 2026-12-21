@@ -1,13 +1,13 @@
 //ff:type feature=moderate type=model
-//ff:what Funcs — the moderate package's TANGO-callable rules (IsVerifiedUser, ClassificationExceeds, ...)
+//ff:what Funcs — the moderate package's TANGDOWN-callable rules (IsVerifiedUser, ClassificationExceeds, ...)
 package moderate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
+// Funcs lists the functions TANGDOWN documents may call from this package.
 // Criteria inputs (classifier, min-score, min-posts) may also arrive as the
 // typed Backing ClassifierSpec, TrustScoreSpec and MinPostsSpec.
-var Funcs = toulmin.Registry{
+var Funcs = tangine.Registry{
 	"ClassificationExceeds": {Fn: ClassificationExceeds, Usage: `
 in:
   category: string

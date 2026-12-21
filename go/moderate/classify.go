@@ -5,22 +5,22 @@ package moderate
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // classify returns the classifier's score of the input body for category.
-// The classifier is the *ClassifierSpec anywhere in backing (TANGO 기준 clause
+// The classifier is the *ClassifierSpec anywhere in backing (TANGDOWN 기준 clause
 // or Go .With); without one it is the input classifier. A missing or
 // mistyped input, or a nil classifier, is an error.
-func classify(ctx toulmin.Context, backing toulmin.Backing, category string) (float64, error) {
-	body, err := toulmin.Arg[string](ctx, backing, "body")
+func classify(ctx tangine.Context, backing tangine.Backing, category string) (float64, error) {
+	body, err := tangine.Arg[string](ctx, backing, "body")
 	if err != nil {
 		return 0, err
 	}
 	var c Classifier
 	if cs, ok := specOf[*ClassifierSpec](backing); ok {
 		c = cs.Classifier
-	} else if c, err = toulmin.Arg[Classifier](ctx, backing, "classifier"); err != nil {
+	} else if c, err = tangine.Arg[Classifier](ctx, backing, "classifier"); err != nil {
 		return 0, err
 	}
 	if c == nil {

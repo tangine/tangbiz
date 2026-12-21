@@ -5,7 +5,7 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestDiscountArg covers every branch of discountArg: an attached typed
@@ -17,18 +17,18 @@ func TestDiscountArg(t *testing.T) {
 	fromCtx := &DiscountSpec{Name: "ctx"}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    *DiscountSpec
 		wantErr bool
 	}{
-		{"typed spec wins", toulmin.Backing{toulmin.InSpec{Name: "discount", Value: lit}, spec}, spec, false},
-		{"discount input", toulmin.Backing{toulmin.InSpec{Name: "discount", Value: lit}}, lit, false},
-		{"discount from ctx path", toulmin.Backing{toulmin.InSpec{Name: "discount", Path: []string{"discount"}}}, fromCtx, false},
+		{"typed spec wins", tangine.Backing{tangine.InSpec{Name: "discount", Value: lit}, spec}, spec, false},
+		{"discount input", tangine.Backing{tangine.InSpec{Name: "discount", Value: lit}}, lit, false},
+		{"discount from ctx path", tangine.Backing{tangine.InSpec{Name: "discount", Path: []string{"discount"}}}, fromCtx, false},
 		{"missing", nil, nil, true},
-		{"wrong type", toulmin.Backing{toulmin.InSpec{Name: "discount", Value: "SAVE30"}}, nil, true},
-		{"nil discount", toulmin.Backing{toulmin.InSpec{Name: "discount", Value: (*DiscountSpec)(nil)}}, nil, true},
+		{"wrong type", tangine.Backing{tangine.InSpec{Name: "discount", Value: "SAVE30"}}, nil, true},
+		{"nil discount", tangine.Backing{tangine.InSpec{Name: "discount", Value: (*DiscountSpec)(nil)}}, nil, true},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("discount", fromCtx)
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

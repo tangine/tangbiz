@@ -5,7 +5,7 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsLegacyBrowser(t *testing.T) {
@@ -18,10 +18,10 @@ func TestIsLegacyBrowser(t *testing.T) {
 		{"unset", map[string]any{"legacy_browser": false}, -1},
 		{"no attr", map[string]any{}, -1},
 	}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "legacy-browser", Path: []string{"attributes", "legacy_browser"}}}
+	backing := tangine.Backing{tangine.InSpec{Name: "legacy-browser", Path: []string{"attributes", "legacy_browser"}}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("attributes", tt.attr)
 			got, _ := IsLegacyBrowser(ctx, backing)
 			if got != tt.want {

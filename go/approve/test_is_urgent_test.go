@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsUrgent(t *testing.T) {
@@ -20,10 +20,10 @@ func TestIsUrgent(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("requestMetadata", tt.meta)
-			in := toulmin.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}
-			got, _ := IsUrgent(ctx, toulmin.Backing{in})
+			in := tangine.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}
+			got, _ := IsUrgent(ctx, tangine.Backing{in})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

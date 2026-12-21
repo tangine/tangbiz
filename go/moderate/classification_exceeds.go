@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // ClassificationExceeds compares one category score with the threshold supplied by the case.
-func ClassificationExceeds(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	category, err := toulmin.Arg[string](ctx, backing, "category")
+func ClassificationExceeds(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	category, err := tangine.Arg[string](ctx, backing, "category")
 	if err != nil {
 		return -1, err
 	}

@@ -5,17 +5,17 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsInRole_EmptyBacking(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("user", &testUser{Role: "admin"})
 	ctx.Set("role", "admin")
 
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "user", Path: []string{"user"}},
-		toulmin.InSpec{Name: "user-role", Path: []string{"role"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "user", Path: []string{"user"}},
+		tangine.InSpec{Name: "user-role", Path: []string{"role"}},
 	}
 	got, evidence := IsInRole(ctx, backing)
 	if got != -1 {

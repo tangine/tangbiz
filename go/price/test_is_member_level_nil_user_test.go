@@ -5,15 +5,15 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsMemberLevel_NilUser(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("membership", "")
 	mb := &MemberSpec{Level: "basic", Discount: &DiscountSpec{}}
-	in := toulmin.InSpec{Name: "membership", Path: []string{"membership"}}
-	got, _ := IsMemberLevel(ctx, toulmin.Backing{in, mb})
+	in := tangine.InSpec{Name: "membership", Path: []string{"membership"}}
+	got, _ := IsMemberLevel(ctx, tangine.Backing{in, mb})
 	if got != -1 {
 		t.Error("expected -1 for nil user")
 	}

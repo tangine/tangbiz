@@ -5,19 +5,19 @@ package feature
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // HasAttribute is a rule: +1 when attributes has key and attributes[key] ==
 // value (sameAttr: same comparable type and equal; a slice or map never
 // matches instead of panicking), -1 otherwise.
-// key and value come from an *AttributeSpec anywhere in backing (TANGO 기준
+// key and value come from an *AttributeSpec anywhere in backing (TANGDOWN 기준
 // clause or Go .With); without one they are the inputs key and value (also
 // accepted as the typed Spec AttributeSpec). A missing or mistyped input is
 // -1 with the input error as evidence. value may be nil (it then matches an
 // attribute present with a nil value), so it is read with Backing.Get.
-func HasAttribute(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	attrs, err := toulmin.Arg[map[string]any](ctx, backing, "attributes")
+func HasAttribute(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	attrs, err := tangine.Arg[map[string]any](ctx, backing, "attributes")
 	if err != nil {
 		return -1, err
 	}
@@ -26,7 +26,7 @@ func HasAttribute(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
 	if as, ok := specOf[*AttributeSpec](backing); ok {
 		key, value = as.Key, as.Value
 	} else {
-		if key, err = toulmin.Arg[string](ctx, backing, "key"); err != nil {
+		if key, err = tangine.Arg[string](ctx, backing, "key"); err != nil {
 			return -1, err
 		}
 		var given bool

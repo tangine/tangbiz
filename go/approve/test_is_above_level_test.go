@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAboveLevel(t *testing.T) {
@@ -22,10 +22,10 @@ func TestIsAboveLevel(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			ab := &ApproverSpec{Level: tt.min}
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("approverLevel", tt.level)
-			in := toulmin.InSpec{Name: "approver-level", Path: []string{"approverLevel"}}
-			got, _ := IsAboveLevel(ctx, toulmin.Backing{in, ab})
+			in := tangine.InSpec{Name: "approver-level", Path: []string{"approverLevel"}}
+			got, _ := IsAboveLevel(ctx, tangine.Backing{in, ab})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

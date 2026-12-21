@@ -5,13 +5,13 @@ package approve
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // IsBudgetFrozen is a rule: +1 when budget is frozen, -1 otherwise. A
 // missing, mistyped or nil budget is -1 with an error as evidence.
-func IsBudgetFrozen(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	b, err := toulmin.Arg[*Budget](ctx, backing, "budget")
+func IsBudgetFrozen(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	b, err := tangine.Arg[*Budget](ctx, backing, "budget")
 	if err != nil {
 		return -1, err
 	}

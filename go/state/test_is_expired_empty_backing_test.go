@@ -5,12 +5,12 @@ package state
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsExpired_EmptyBacking(t *testing.T) {
-	ctx := toulmin.NewContext()
-	got, evidence := IsExpired(ctx, toulmin.Backing{})
+	ctx := tangine.NewContext()
+	got, evidence := IsExpired(ctx, tangine.Backing{})
 	if got != -1 {
 		t.Errorf("expected -1 when backing is empty, got %v", got)
 	}

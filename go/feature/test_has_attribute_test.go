@@ -5,7 +5,7 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasAttribute(t *testing.T) {
@@ -22,9 +22,9 @@ func TestHasAttribute(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("attributes", tt.attr)
-			backing := toulmin.Backing{toulmin.InSpec{Name: "attributes", Path: []string{"attributes"}}, &AttributeSpec{Key: tt.key, Value: tt.val}}
+			backing := tangine.Backing{tangine.InSpec{Name: "attributes", Path: []string{"attributes"}}, &AttributeSpec{Key: tt.key, Value: tt.val}}
 			got, _ := HasAttribute(ctx, backing)
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)

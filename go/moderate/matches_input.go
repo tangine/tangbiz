@@ -2,9 +2,9 @@
 //ff:what matchesInput — compare a typed input using the required or optional reader
 package moderate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-func matchesInput[T comparable](ctx toulmin.Context, backing toulmin.Backing, read func(toulmin.Context, toulmin.Backing, string) (T, error), key string, expected T) (float64, any) {
+func matchesInput[T comparable](ctx tangine.Context, backing tangine.Backing, read func(tangine.Context, tangine.Backing, string) (T, error), key string, expected T) (float64, any) {
 	value, err := read(ctx, backing, key)
 	if err != nil {
 		return -1, err

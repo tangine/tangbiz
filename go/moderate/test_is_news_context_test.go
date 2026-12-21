@@ -5,7 +5,7 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsNewsContext(t *testing.T) {
@@ -17,10 +17,10 @@ func TestIsNewsContext(t *testing.T) {
 		{"match", &Channel{Type: "news"}, 1},
 		{"no match", &Channel{Type: "general"}, -1},
 	}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "channel-type", Path: []string{"channel", "Type"}}}
+	backing := tangine.Backing{tangine.InSpec{Name: "channel-type", Path: []string{"channel", "Type"}}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("channel", tt.ch)
 			got, _ := IsNewsContext(ctx, backing)
 			if got != tt.want {

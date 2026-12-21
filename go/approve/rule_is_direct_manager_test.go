@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsDirectManagerInputs covers every branch of IsDirectManager: direct
@@ -13,26 +13,26 @@ import (
 // missing approver-id or requester-id.
 func TestIsDirectManagerInputs(t *testing.T) {
 	org := &mockOrgTree{managers: map[string]string{"emp-1": "mgr-1"}}
-	tree := toulmin.InSpec{Name: "org-tree", Value: org}
-	approver := toulmin.InSpec{Name: "approver-id", Value: "mgr-1"}
-	requester := toulmin.InSpec{Name: "requester-id", Value: "emp-1"}
+	tree := tangine.InSpec{Name: "org-tree", Value: org}
+	approver := tangine.InSpec{Name: "approver-id", Value: "mgr-1"}
+	requester := tangine.InSpec{Name: "requester-id", Value: "emp-1"}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"direct manager", toulmin.Backing{tree, approver, requester}, 1, false},
-		{"not direct manager", toulmin.Backing{tree, toulmin.InSpec{Name: "approver-id", Value: "mgr-2"}, requester}, -1, false},
-		{"missing org-tree", toulmin.Backing{approver, requester}, -1, true},
-		{"wrong-type org-tree", toulmin.Backing{toulmin.InSpec{Name: "org-tree", Value: "not-a-tree"}, approver, requester}, -1, true},
-		{"nil org-tree", toulmin.Backing{toulmin.InSpec{Name: "org-tree", Value: nil}, approver, requester}, -1, true},
-		{"missing approver-id", toulmin.Backing{tree, requester}, -1, true},
-		{"missing requester-id", toulmin.Backing{tree, approver}, -1, true},
+		{"direct manager", tangine.Backing{tree, approver, requester}, 1, false},
+		{"not direct manager", tangine.Backing{tree, tangine.InSpec{Name: "approver-id", Value: "mgr-2"}, requester}, -1, false},
+		{"missing org-tree", tangine.Backing{approver, requester}, -1, true},
+		{"wrong-type org-tree", tangine.Backing{tangine.InSpec{Name: "org-tree", Value: "not-a-tree"}, approver, requester}, -1, true},
+		{"nil org-tree", tangine.Backing{tangine.InSpec{Name: "org-tree", Value: nil}, approver, requester}, -1, true},
+		{"missing approver-id", tangine.Backing{tree, requester}, -1, true},
+		{"missing requester-id", tangine.Backing{tree, approver}, -1, true},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			got, ev := IsDirectManager(toulmin.NewContext(), c.backing)
+			got, ev := IsDirectManager(tangine.NewContext(), c.backing)
 			if _, isErr := ev.(error); got != c.want || isErr != c.wantErr {
 				t.Errorf("got %v, %v; want %v (wantErr %v)", got, ev, c.want, c.wantErr)
 			}

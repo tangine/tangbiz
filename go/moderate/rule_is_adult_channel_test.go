@@ -5,12 +5,12 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAdultChannelRule(t *testing.T) {
-	ctx := toulmin.NewContext()
-	in := func(v any) toulmin.Backing { return toulmin.Backing{toulmin.InSpec{Name: "age-gated", Value: v}} }
+	ctx := tangine.NewContext()
+	in := func(v any) tangine.Backing { return tangine.Backing{tangine.InSpec{Name: "age-gated", Value: v}} }
 	if v, ev := IsAdultChannel(ctx, in(true)); v != 1 || ev != nil {
 		t.Fatalf("true: %v, %v", v, ev)
 	}

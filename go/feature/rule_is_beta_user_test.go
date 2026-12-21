@@ -5,12 +5,12 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsBetaUserRule(t *testing.T) {
-	ctx := toulmin.NewContext()
-	in := func(v any) toulmin.Backing { return toulmin.Backing{toulmin.InSpec{Name: "beta", Value: v}} }
+	ctx := tangine.NewContext()
+	in := func(v any) tangine.Backing { return tangine.Backing{tangine.InSpec{Name: "beta", Value: v}} }
 	if v, ev := IsBetaUser(ctx, in(true)); v != 1 || ev != nil {
 		t.Fatalf("true: %v, %v", v, ev)
 	}

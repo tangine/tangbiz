@@ -5,31 +5,31 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestTypedNilUser(t *testing.T) {
 	var nilClaims *nilUserClaims
 	var nilMap map[string]any
-	in := func(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
+	in := func(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }
 	for _, user := range []any{nilClaims, nilMap} {
-		ctx := toulmin.NewContext()
-		if v, _ := IsAuthenticated(ctx, toulmin.Backing{in("user", user)}); v != -1 {
+		ctx := tangine.NewContext()
+		if v, _ := IsAuthenticated(ctx, tangine.Backing{in("user", user)}); v != -1 {
 			t.Errorf("IsAuthenticated(%T nil) = %v", user, v)
 		}
-		if v, _ := IsInRole(ctx, toulmin.Backing{in("user", user), in("user-role", "admin"), in("role", "admin")}); v != -1 {
+		if v, _ := IsInRole(ctx, tangine.Backing{in("user", user), in("user-role", "admin"), in("role", "admin")}); v != -1 {
 			t.Errorf("IsInRole(%T nil) = %v", user, v)
 		}
-		if v, _ := IsOwner(ctx, toulmin.Backing{in("user", user), in("user-id", "1"), in("resource-owner", "1")}); v != -1 {
+		if v, _ := IsOwner(ctx, tangine.Backing{in("user", user), in("user-id", "1"), in("resource-owner", "1")}); v != -1 {
 			t.Errorf("IsOwner(%T nil) = %v", user, v)
 		}
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	real := &nilUserClaims{ID: "1"}
-	if v, _ := IsAuthenticated(ctx, toulmin.Backing{in("user", real)}); v != 1 {
+	if v, _ := IsAuthenticated(ctx, tangine.Backing{in("user", real)}); v != 1 {
 		t.Errorf("IsAuthenticated(real) = %v", v)
 	}
-	if v, _ := IsOwner(ctx, toulmin.Backing{in("user", real), in("user-id", "1"), in("resource-owner", "1")}); v != 1 {
+	if v, _ := IsOwner(ctx, tangine.Backing{in("user", real), in("user-id", "1"), in("resource-owner", "1")}); v != 1 {
 		t.Errorf("IsOwner(real) = %v", v)
 	}
 	if !isNilValue(nil) || isNilValue(0) {

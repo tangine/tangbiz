@@ -6,12 +6,12 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsOwner_IDTypes(t *testing.T) {
-	ctx := toulmin.NewContext()
-	user := toulmin.InSpec{Name: "user", Value: &testUser{ID: "5"}}
+	ctx := tangine.NewContext()
+	user := tangine.InSpec{Name: "user", Value: &testUser{ID: "5"}}
 	cases := []struct {
 		name      string
 		id, owner any
@@ -44,7 +44,7 @@ func TestIsOwner_IDTypes(t *testing.T) {
 		{"bool owner", "true", true, -1, true},
 	}
 	for _, c := range cases {
-		got, ev := IsOwner(ctx, toulmin.Backing{user, toulmin.InSpec{Name: "user-id", Value: c.id}, toulmin.InSpec{Name: "resource-owner", Value: c.owner}})
+		got, ev := IsOwner(ctx, tangine.Backing{user, tangine.InSpec{Name: "user-id", Value: c.id}, tangine.InSpec{Name: "resource-owner", Value: c.owner}})
 		_, isErr := ev.(error)
 		if got != c.want || isErr != c.wantErr || (!c.wantErr && ev != nil) {
 			t.Errorf("%s: got (%v, %v), want %v err=%v", c.name, got, ev, c.want, c.wantErr)

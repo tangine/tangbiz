@@ -5,13 +5,13 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsUnderBudget(t *testing.T) {
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "amount", Path: []string{"amount"}},
-		toulmin.InSpec{Name: "budget", Path: []string{"budget"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "amount", Path: []string{"amount"}},
+		tangine.InSpec{Name: "budget", Path: []string{"budget"}},
 	}
 	tests := []struct {
 		name      string
@@ -25,7 +25,7 @@ func TestIsUnderBudget(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("amount", tt.amount)
 			ctx.Set("budget", &Budget{Remaining: tt.remaining})
 			got, _ := IsUnderBudget(ctx, backing)

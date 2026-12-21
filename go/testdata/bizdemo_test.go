@@ -3,11 +3,11 @@ package bizdemo
 import (
 	"testing"
 
-	"github.com/toulminhq/tangobiz/go/approve"
-	"github.com/toulminhq/tangobiz/go/price"
-	service "github.com/toulminhq/tangostd/go/errors"
-	"github.com/toulminhq/tangoweb/go/response"
-	tm "github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangbiz/go/approve"
+	"github.com/tangine/tangbiz/go/price"
+	service "github.com/tangine/tangstd/go/errors"
+	"github.com/tangine/tangweb/go/response"
+	tm "github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestPriceOrder(t *testing.T) {

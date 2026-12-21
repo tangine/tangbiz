@@ -5,7 +5,7 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSameIP(t *testing.T) {
@@ -27,12 +27,12 @@ func TestSameIP(t *testing.T) {
 			t.Errorf("sameIP(%q, %q) = %v, want %v", c.a, c.b, got, c.want)
 		}
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	block := &IPListSpec{Purpose: "block", List: []string{"10.0.0.1"}}
-	if v, _ := IsIPInList(ctx, toulmin.Backing{block, toulmin.InSpec{Name: "client-ip", Value: "::ffff:10.0.0.1"}}); v != 1 {
+	if v, _ := IsIPInList(ctx, tangine.Backing{block, tangine.InSpec{Name: "client-ip", Value: "::ffff:10.0.0.1"}}); v != 1 {
 		t.Errorf("mapped spelling escaped the block list: %v", v)
 	}
-	if v, _ := IsIPInList(ctx, toulmin.Backing{toulmin.InSpec{Name: "list", Value: []string{""}}, toulmin.InSpec{Name: "client-ip", Value: ""}}); v != -1 {
+	if v, _ := IsIPInList(ctx, tangine.Backing{tangine.InSpec{Name: "list", Value: []string{""}}, tangine.InSpec{Name: "client-ip", Value: ""}}); v != -1 {
 		t.Errorf("empty client-ip matched an empty entry: %v", v)
 	}
 }

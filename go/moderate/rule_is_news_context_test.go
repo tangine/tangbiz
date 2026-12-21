@@ -5,12 +5,12 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsNewsContextRule(t *testing.T) {
-	ctx := toulmin.NewContext()
-	in := func(v any) toulmin.Backing { return toulmin.Backing{toulmin.InSpec{Name: "channel-type", Value: v}} }
+	ctx := tangine.NewContext()
+	in := func(v any) tangine.Backing { return tangine.Backing{tangine.InSpec{Name: "channel-type", Value: v}} }
 	if v, ev := IsNewsContext(ctx, in("news")); v != 1 || ev != nil {
 		t.Fatalf("news: %v, %v", v, ev)
 	}

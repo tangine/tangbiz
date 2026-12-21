@@ -5,12 +5,12 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsBetaUser_NonMapAttributes(t *testing.T) {
-	backing := toulmin.Backing{toulmin.InSpec{Name: "beta", Path: []string{"attributes", "beta"}}}
-	ctx := toulmin.NewContext()
+	backing := tangine.Backing{tangine.InSpec{Name: "beta", Path: []string{"attributes", "beta"}}}
+	ctx := tangine.NewContext()
 	ctx.Set("attributes", "not-a-map")
 	if got, ev := IsBetaUser(ctx, backing); got != -1 || ev != nil {
 		t.Errorf("non-map: got %v, %v, want -1, nil", got, ev)

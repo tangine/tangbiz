@@ -5,17 +5,17 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsMemberLevel_Branches(t *testing.T) {
-	membership := toulmin.InSpec{Name: "membership", Path: []string{"membership"}}
+	membership := tangine.InSpec{Name: "membership", Path: []string{"membership"}}
 
 	t.Run("no member spec or level input", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("membership", "basic")
 
-		got, evidence := IsMemberLevel(ctx, toulmin.Backing{membership})
+		got, evidence := IsMemberLevel(ctx, tangine.Backing{membership})
 		if got != -1 {
 			t.Errorf("expected -1 without a level, got %v", got)
 		}
@@ -25,21 +25,21 @@ func TestIsMemberLevel_Branches(t *testing.T) {
 	})
 
 	t.Run("membership wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("membership", 123)
 
 		mb := &MemberSpec{Level: "basic", Discount: &DiscountSpec{}}
-		got, _ := IsMemberLevel(ctx, toulmin.Backing{membership, mb})
+		got, _ := IsMemberLevel(ctx, tangine.Backing{membership, mb})
 		if got != -1 {
 			t.Errorf("expected -1 when membership is not a string, got %v", got)
 		}
 	})
 
 	t.Run("membership unset", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 
 		mb := &MemberSpec{Level: "basic", Discount: &DiscountSpec{}}
-		got, _ := IsMemberLevel(ctx, toulmin.Backing{membership, mb})
+		got, _ := IsMemberLevel(ctx, tangine.Backing{membership, mb})
 		if got != -1 {
 			t.Errorf("expected -1 when membership is unset, got %v", got)
 		}

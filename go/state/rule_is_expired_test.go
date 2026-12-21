@@ -6,27 +6,27 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsExpiredRule(t *testing.T) {
 	past := time.Now().Add(-time.Hour)
 	future := time.Now().Add(time.Hour)
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("resource", &testResource{ExpiresAt: past})
 	tests := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"ExpirySpec past", toulmin.Backing{toulmin.InSpec{Name: "from", Value: "x"}, &ExpirySpec{ExpiresAt: past}}, 1, false},
-		{"ExpirySpec future", toulmin.Backing{&ExpirySpec{ExpiresAt: future}}, -1, false},
-		{"ExpirySpec wins over input", toulmin.Backing{toulmin.InSpec{Name: "expires-at", Value: past}, &ExpirySpec{ExpiresAt: future}}, -1, false},
-		{"in expires-at from ctx path", toulmin.Backing{toulmin.InSpec{Name: "expires-at", Path: []string{"resource", "ExpiresAt"}}}, 1, false},
-		{"in expires-at future", toulmin.Backing{toulmin.InSpec{Name: "expires-at", Value: future}}, -1, false},
+		{"ExpirySpec past", tangine.Backing{tangine.InSpec{Name: "from", Value: "x"}, &ExpirySpec{ExpiresAt: past}}, 1, false},
+		{"ExpirySpec future", tangine.Backing{&ExpirySpec{ExpiresAt: future}}, -1, false},
+		{"ExpirySpec wins over input", tangine.Backing{tangine.InSpec{Name: "expires-at", Value: past}, &ExpirySpec{ExpiresAt: future}}, -1, false},
+		{"in expires-at from ctx path", tangine.Backing{tangine.InSpec{Name: "expires-at", Path: []string{"resource", "ExpiresAt"}}}, 1, false},
+		{"in expires-at future", tangine.Backing{tangine.InSpec{Name: "expires-at", Value: future}}, -1, false},
 		{"expires-at missing", nil, -1, true},
-		{"expires-at wrong type", toulmin.Backing{toulmin.InSpec{Name: "expires-at", Value: "tomorrow"}}, -1, true},
+		{"expires-at wrong type", tangine.Backing{tangine.InSpec{Name: "expires-at", Value: "tomorrow"}}, -1, true},
 	}
 	for _, tt := range tests {
 		got, ev := IsExpired(ctx, tt.backing)

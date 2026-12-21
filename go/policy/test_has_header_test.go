@@ -5,7 +5,7 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasHeader(t *testing.T) {
@@ -21,9 +21,9 @@ func TestHasHeader(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("headers", tt.headers)
-			backing := toulmin.Backing{toulmin.InSpec{Name: "headers", Path: []string{"headers"}}, &HeaderSpec{Header: tt.header}}
+			backing := tangine.Backing{tangine.InSpec{Name: "headers", Path: []string{"headers"}}, &HeaderSpec{Header: tt.header}}
 			got, _ := HasHeader(ctx, backing)
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)

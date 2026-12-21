@@ -6,14 +6,14 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-// argNum reads the input name (see toulmin.Backing.Get) as a float64. TANGO
+// argNum reads the input name (see tangine.Backing.Get) as a float64. TANGDOWN
 // numeric literals arrive as int64 while ctx facts may be float64 or int, so
 // all three are accepted. A missing input or any other type (nil included) is
 // an error, and so is NaN or ±Inf (every comparison with NaN is false).
-func argNum(ctx toulmin.Context, backing toulmin.Backing, name string) (float64, error) {
+func argNum(ctx tangine.Context, backing tangine.Backing, name string) (float64, error) {
 	v, ok := backing.Get(ctx, name)
 	if !ok {
 		return 0, fmt.Errorf("feature: missing input %q", name)

@@ -5,30 +5,30 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsAlreadyDiscountedInputs covers every branch of IsAlreadyDiscounted:
 // discounted (from a ctx path), no discounted key, a nil map, a non-bool
 // value, and a missing or mistyped request-metadata.
 func TestIsAlreadyDiscountedInputs(t *testing.T) {
-	meta := func(m map[string]any) toulmin.Backing {
-		return toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Value: m}}
+	meta := func(m map[string]any) tangine.Backing {
+		return tangine.Backing{tangine.InSpec{Name: "request-metadata", Value: m}}
 	}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"discounted from ctx path", toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}, 1, false},
+		{"discounted from ctx path", tangine.Backing{tangine.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}, 1, false},
 		{"no key", meta(map[string]any{}), -1, false},
 		{"nil map", meta(nil), -1, false},
 		{"non-bool value", meta(map[string]any{"discounted": "yes"}), -1, false},
 		{"missing", nil, -1, true},
-		{"wrong type", toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Value: "not-a-map"}}, -1, true},
+		{"wrong type", tangine.Backing{tangine.InSpec{Name: "request-metadata", Value: "not-a-map"}}, -1, true},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("requestMetadata", map[string]any{"discounted": true})
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

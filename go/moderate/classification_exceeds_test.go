@@ -3,25 +3,25 @@
 package moderate
 
 import (
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"math"
 	"testing"
 )
 
 func TestClassificationExceeds(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("cutoff", 0.75)
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "body", Value: "text"},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "body", Value: "text"},
 		&ClassifierSpec{Classifier: &mockClassifier{scores: map[string]float64{"custom": 0.75, "spam": 0.71}}},
-		toulmin.InSpec{Name: "category", Value: "custom"},
-		toulmin.InSpec{Name: "threshold", Path: []string{"cutoff"}},
+		tangine.InSpec{Name: "category", Value: "custom"},
+		tangine.InSpec{Name: "threshold", Path: []string{"cutoff"}},
 	}
 	if v, e := ClassificationExceeds(ctx, backing); v != -1 || e != 0.75 {
 		t.Fatal(v, e)
 	}
-	spam := append(toulmin.Backing{}, backing[:2]...)
-	spam = append(spam, toulmin.InSpec{Name: "category", Value: "spam"}, toulmin.InSpec{Name: "threshold", Value: 0.7})
+	spam := append(tangine.Backing{}, backing[:2]...)
+	spam = append(spam, tangine.InSpec{Name: "category", Value: "spam"}, tangine.InSpec{Name: "threshold", Value: 0.7})
 	if v, e := ClassificationExceeds(ctx, spam); v != 1 || e != 0.71 {
 		t.Fatal(v, e)
 	}

@@ -5,25 +5,25 @@ package state
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsCurrentStateRule(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("from", "pending")
 	ctx.Set("currentState", "pending")
-	from := toulmin.InSpec{Name: "from", Path: []string{"from"}}
-	current := toulmin.InSpec{Name: "current-state", Path: []string{"currentState"}}
+	from := tangine.InSpec{Name: "from", Path: []string{"from"}}
+	current := tangine.InSpec{Name: "current-state", Path: []string{"currentState"}}
 	tests := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"match", toulmin.Backing{from, current}, 1, false},
-		{"mismatch", toulmin.Backing{toulmin.InSpec{Name: "from", Value: "draft"}, current}, -1, false},
-		{"from missing", toulmin.Backing{current}, -1, true},
-		{"current-state missing", toulmin.Backing{from}, -1, true},
+		{"match", tangine.Backing{from, current}, 1, false},
+		{"mismatch", tangine.Backing{tangine.InSpec{Name: "from", Value: "draft"}, current}, -1, false},
+		{"from missing", tangine.Backing{current}, -1, true},
+		{"current-state missing", tangine.Backing{from}, -1, true},
 	}
 	for _, tt := range tests {
 		got, ev := IsCurrentState(ctx, tt.backing)

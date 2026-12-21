@@ -5,7 +5,7 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAdultChannel(t *testing.T) {
@@ -17,10 +17,10 @@ func TestIsAdultChannel(t *testing.T) {
 		{"match", &Channel{AgeGated: true}, 1},
 		{"no match", &Channel{AgeGated: false}, -1},
 	}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "age-gated", Path: []string{"channel", "AgeGated"}}}
+	backing := tangine.Backing{tangine.InSpec{Name: "age-gated", Path: []string{"channel", "AgeGated"}}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("channel", tt.ch)
 			got, _ := IsAdultChannel(ctx, backing)
 			if got != tt.want {

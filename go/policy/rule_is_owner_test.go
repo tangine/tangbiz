@@ -5,30 +5,30 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsOwnerRule(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("user", &testUser{ID: "u1"})
 	ctx.Set("userID", "u1")
 	ctx.Set("resourceOwner", "u1")
 	ctx.Set("otherOwner", "u2")
-	user := toulmin.InSpec{Name: "user", Path: []string{"user"}}
-	userID := toulmin.InSpec{Name: "user-id", Path: []string{"userID"}}
-	owner := toulmin.InSpec{Name: "resource-owner", Path: []string{"resourceOwner"}}
-	other := toulmin.InSpec{Name: "resource-owner", Path: []string{"otherOwner"}}
+	user := tangine.InSpec{Name: "user", Path: []string{"user"}}
+	userID := tangine.InSpec{Name: "user-id", Path: []string{"userID"}}
+	owner := tangine.InSpec{Name: "resource-owner", Path: []string{"resourceOwner"}}
+	other := tangine.InSpec{Name: "resource-owner", Path: []string{"otherOwner"}}
 	tests := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"owner", toulmin.Backing{&OwnerSpec{}, user, userID, owner}, 1, false},
-		{"not owner", toulmin.Backing{user, userID, other}, -1, false},
-		{"no user", toulmin.Backing{userID, owner}, -1, false},
-		{"user-id missing", toulmin.Backing{user, owner}, -1, true},
-		{"resource-owner missing", toulmin.Backing{user, userID}, -1, true},
+		{"owner", tangine.Backing{&OwnerSpec{}, user, userID, owner}, 1, false},
+		{"not owner", tangine.Backing{user, userID, other}, -1, false},
+		{"no user", tangine.Backing{userID, owner}, -1, false},
+		{"user-id missing", tangine.Backing{user, owner}, -1, true},
+		{"resource-owner missing", tangine.Backing{user, userID}, -1, true},
 	}
 	for _, tt := range tests {
 		got, ev := IsOwner(ctx, tt.backing)

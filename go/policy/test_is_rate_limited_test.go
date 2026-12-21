@@ -5,14 +5,14 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsRateLimited(t *testing.T) {
 	limiter := &mockLimiter{limited: map[string]bool{"1.2.3.4": true}}
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "rate-limiter", Path: []string{"rateLimiter"}},
-		toulmin.InSpec{Name: "client-ip", Path: []string{"clientIP"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "rate-limiter", Path: []string{"rateLimiter"}},
+		tangine.InSpec{Name: "client-ip", Path: []string{"clientIP"}},
 	}
 	tests := []struct {
 		name string
@@ -24,7 +24,7 @@ func TestIsRateLimited(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("clientIP", tt.ip)
 			ctx.Set("rateLimiter", limiter)
 			got, _ := IsRateLimited(ctx, backing)

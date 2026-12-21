@@ -6,27 +6,27 @@ import (
 	"math"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestNonFinite(t *testing.T) {
-	ctx := toulmin.NewContext()
-	in := func(name string, v any) toulmin.InSpec { return toulmin.InSpec{Name: name, Value: v} }
+	ctx := tangine.NewContext()
+	in := func(name string, v any) tangine.InSpec { return tangine.InSpec{Name: name, Value: v} }
 	budget := &Budget{Remaining: 1000}
 	cases := []struct {
 		name    string
-		rule    func(toulmin.Context, toulmin.Backing) (float64, any)
-		backing toulmin.Backing
+		rule    func(tangine.Context, tangine.Backing) (float64, any)
+		backing tangine.Backing
 		want    float64
 	}{
-		{"IsSmallAmount NaN", IsSmallAmount, toulmin.Backing{in("amount", math.NaN()), in("max", 100.0)}, -1},
-		{"IsSmallAmount -Inf", IsSmallAmount, toulmin.Backing{in("amount", math.Inf(-1)), in("max", 100.0)}, -1},
-		{"IsSmallAmount ok", IsSmallAmount, toulmin.Backing{in("amount", 50.0), in("max", 100.0)}, 1},
-		{"IsUnderBudget NaN", IsUnderBudget, toulmin.Backing{in("amount", math.NaN()), in("budget", budget)}, -1},
-		{"IsUnderBudget ok", IsUnderBudget, toulmin.Backing{in("amount", 10.0), in("budget", budget)}, 1},
-		{"IsAboveLevel +Inf", IsAboveLevel, toulmin.Backing{in("approver-level", math.Inf(1)), in("level", int64(3))}, -1},
-		{"HasApprovalRole empty vs empty", HasApprovalRole, toulmin.Backing{in("approver-role", ""), in("role", "")}, -1},
-		{"HasApprovalRole same", HasApprovalRole, toulmin.Backing{in("approver-role", "cfo"), in("role", "cfo")}, 1},
+		{"IsSmallAmount NaN", IsSmallAmount, tangine.Backing{in("amount", math.NaN()), in("max", 100.0)}, -1},
+		{"IsSmallAmount -Inf", IsSmallAmount, tangine.Backing{in("amount", math.Inf(-1)), in("max", 100.0)}, -1},
+		{"IsSmallAmount ok", IsSmallAmount, tangine.Backing{in("amount", 50.0), in("max", 100.0)}, 1},
+		{"IsUnderBudget NaN", IsUnderBudget, tangine.Backing{in("amount", math.NaN()), in("budget", budget)}, -1},
+		{"IsUnderBudget ok", IsUnderBudget, tangine.Backing{in("amount", 10.0), in("budget", budget)}, 1},
+		{"IsAboveLevel +Inf", IsAboveLevel, tangine.Backing{in("approver-level", math.Inf(1)), in("level", int64(3))}, -1},
+		{"HasApprovalRole empty vs empty", HasApprovalRole, tangine.Backing{in("approver-role", ""), in("role", "")}, -1},
+		{"HasApprovalRole same", HasApprovalRole, tangine.Backing{in("approver-role", "cfo"), in("role", "cfo")}, 1},
 	}
 	for _, c := range cases {
 		if v, _ := c.rule(ctx, c.backing); v != c.want {

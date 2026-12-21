@@ -5,12 +5,12 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSpecOf(t *testing.T) {
 	ts := &TrustScoreSpec{MinScore: 0.9}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "trust-score", Value: 0.5}, ts}
+	backing := tangine.Backing{tangine.InSpec{Name: "trust-score", Value: 0.5}, ts}
 	if got, ok := specOf[*TrustScoreSpec](backing); !ok || got != ts {
 		t.Fatalf("found: %v, %v", got, ok)
 	}

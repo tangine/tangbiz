@@ -5,7 +5,7 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsBulkOrderInputs covers every branch of IsBulkOrder: a missing or
@@ -13,27 +13,27 @@ import (
 // equal, below), the minimum from the min-quantity input (int64 literal,
 // missing), and quantity read as an int from a ctx path.
 func TestIsBulkOrderInputs(t *testing.T) {
-	qty := toulmin.InSpec{Name: "quantity", Value: int64(50)}
+	qty := tangine.InSpec{Name: "quantity", Value: int64(50)}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"missing quantity", toulmin.Backing{&BulkOrderSpec{MinQuantity: 10}}, -1, true},
-		{"non-numeric quantity", toulmin.Backing{toulmin.InSpec{Name: "quantity", Value: "many"}, &BulkOrderSpec{MinQuantity: 10}}, -1, true},
-		{"spec above", toulmin.Backing{qty, &BulkOrderSpec{MinQuantity: 10}}, 1, false},
-		{"spec equal", toulmin.Backing{qty, &BulkOrderSpec{MinQuantity: 50}}, 1, false},
-		{"spec below", toulmin.Backing{qty, &BulkOrderSpec{MinQuantity: 51}}, -1, false},
-		{"min-quantity input above", toulmin.Backing{qty, toulmin.InSpec{Name: "min-quantity", Value: int64(50)}}, 1, false},
-		{"min-quantity input below", toulmin.Backing{qty, toulmin.InSpec{Name: "min-quantity", Value: int64(100)}}, -1, false},
-		{"min-quantity input missing", toulmin.Backing{qty}, -1, true},
-		{"quantity int from ctx path", toulmin.Backing{
-			toulmin.InSpec{Name: "quantity", Path: []string{"quantity"}},
+		{"missing quantity", tangine.Backing{&BulkOrderSpec{MinQuantity: 10}}, -1, true},
+		{"non-numeric quantity", tangine.Backing{tangine.InSpec{Name: "quantity", Value: "many"}, &BulkOrderSpec{MinQuantity: 10}}, -1, true},
+		{"spec above", tangine.Backing{qty, &BulkOrderSpec{MinQuantity: 10}}, 1, false},
+		{"spec equal", tangine.Backing{qty, &BulkOrderSpec{MinQuantity: 50}}, 1, false},
+		{"spec below", tangine.Backing{qty, &BulkOrderSpec{MinQuantity: 51}}, -1, false},
+		{"min-quantity input above", tangine.Backing{qty, tangine.InSpec{Name: "min-quantity", Value: int64(50)}}, 1, false},
+		{"min-quantity input below", tangine.Backing{qty, tangine.InSpec{Name: "min-quantity", Value: int64(100)}}, -1, false},
+		{"min-quantity input missing", tangine.Backing{qty}, -1, true},
+		{"quantity int from ctx path", tangine.Backing{
+			tangine.InSpec{Name: "quantity", Path: []string{"quantity"}},
 			&BulkOrderSpec{MinQuantity: 100},
 		}, 1, false},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("quantity", 100)
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

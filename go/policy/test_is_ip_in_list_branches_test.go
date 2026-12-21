@@ -5,18 +5,18 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsIPInList_Branches(t *testing.T) {
-	ip := toulmin.InSpec{Name: "client-ip", Path: []string{"clientIP"}}
+	ip := tangine.InSpec{Name: "client-ip", Path: []string{"clientIP"}}
 	list := &IPListSpec{Purpose: "blocklist", List: []string{"1.2.3.4"}}
 
 	t.Run("no list", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("clientIP", "1.2.3.4")
 
-		got, evidence := IsIPInList(ctx, toulmin.Backing{ip})
+		got, evidence := IsIPInList(ctx, tangine.Backing{ip})
 		if got != -1 {
 			t.Errorf("expected -1 without a list, got %v", got)
 		}
@@ -26,19 +26,19 @@ func TestIsIPInList_Branches(t *testing.T) {
 	})
 
 	t.Run("clientIP wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("clientIP", 12345)
 
-		got, _ := IsIPInList(ctx, toulmin.Backing{ip, list})
+		got, _ := IsIPInList(ctx, tangine.Backing{ip, list})
 		if got != -1 {
 			t.Errorf("expected -1 when clientIP is not a string, got %v", got)
 		}
 	})
 
 	t.Run("clientIP unset", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 
-		got, _ := IsIPInList(ctx, toulmin.Backing{ip, list})
+		got, _ := IsIPInList(ctx, tangine.Backing{ip, list})
 		if got != -1 {
 			t.Errorf("expected -1 when clientIP is unset, got %v", got)
 		}

@@ -5,30 +5,30 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsUrgentInputs covers every branch of IsUrgent: urgent (from a ctx
 // path), no urgent key, a nil map, a non-bool urgent value, and a missing or
 // mistyped request-metadata.
 func TestIsUrgentInputs(t *testing.T) {
-	meta := func(m map[string]any) toulmin.Backing {
-		return toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Value: m}}
+	meta := func(m map[string]any) tangine.Backing {
+		return tangine.Backing{tangine.InSpec{Name: "request-metadata", Value: m}}
 	}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"urgent from ctx path", toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}, 1, false},
+		{"urgent from ctx path", tangine.Backing{tangine.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}, 1, false},
 		{"no urgent key", meta(map[string]any{}), -1, false},
 		{"nil map", meta(nil), -1, false},
 		{"non-bool urgent", meta(map[string]any{"urgent": "yes"}), -1, false},
 		{"missing", nil, -1, true},
-		{"wrong type", toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Value: "not-a-map"}}, -1, true},
+		{"wrong type", tangine.Backing{tangine.InSpec{Name: "request-metadata", Value: "not-a-map"}}, -1, true},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("requestMetadata", map[string]any{"urgent": true})
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

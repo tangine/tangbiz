@@ -5,14 +5,14 @@ package state
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsOwner_MissingKey(t *testing.T) {
-	ctx := toulmin.NewContext()
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "user-id", Path: []string{"userID"}},
-		toulmin.InSpec{Name: "resource-owner-id", Path: []string{"resourceOwnerID"}},
+	ctx := tangine.NewContext()
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "user-id", Path: []string{"userID"}},
+		tangine.InSpec{Name: "resource-owner-id", Path: []string{"resourceOwnerID"}},
 	}
 	got, evidence := IsOwner(ctx, backing)
 	if got != -1 {

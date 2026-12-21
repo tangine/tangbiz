@@ -5,24 +5,24 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasMinPosts_Branches(t *testing.T) {
-	count := toulmin.InSpec{Name: "post-count", Path: []string{"author", "PostCount"}}
+	count := tangine.InSpec{Name: "post-count", Path: []string{"author", "PostCount"}}
 	t.Run("NoCriterion", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("author", &Author{PostCount: 100})
-		got, ev := HasMinPosts(ctx, toulmin.Backing{count})
+		got, ev := HasMinPosts(ctx, tangine.Backing{count})
 		if got != -1 || ev == nil {
 			t.Errorf("got %v, %v, want -1 with error", got, ev)
 		}
 	})
 
 	t.Run("NonAuthor", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("author", "not-an-author")
-		got, ev := HasMinPosts(ctx, toulmin.Backing{count, &MinPostsSpec{MinPosts: 10}})
+		got, ev := HasMinPosts(ctx, tangine.Backing{count, &MinPostsSpec{MinPosts: 10}})
 		if got != -1 || ev == nil {
 			t.Errorf("got %v, %v, want -1 with error", got, ev)
 		}

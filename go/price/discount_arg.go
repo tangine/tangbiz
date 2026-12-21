@@ -5,16 +5,16 @@ package price
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // discountArg returns the attached typed *DiscountSpec, else the discount
 // input. A missing, mistyped or nil discount input is an error.
-func discountArg(ctx toulmin.Context, backing toulmin.Backing) (*DiscountSpec, error) {
+func discountArg(ctx tangine.Context, backing tangine.Backing) (*DiscountSpec, error) {
 	if db, ok := backing.Find("DiscountSpec").(*DiscountSpec); ok {
 		return db, nil
 	}
-	db, err := toulmin.Arg[*DiscountSpec](ctx, backing, "discount")
+	db, err := tangine.Arg[*DiscountSpec](ctx, backing, "discount")
 	if err != nil {
 		return nil, err
 	}

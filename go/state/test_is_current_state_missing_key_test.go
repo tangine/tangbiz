@@ -5,14 +5,14 @@ package state
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsCurrentState_MissingKey(t *testing.T) {
-	ctx := toulmin.NewContext()
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "from", Path: []string{"from"}},
-		toulmin.InSpec{Name: "current-state", Path: []string{"currentState"}},
+	ctx := tangine.NewContext()
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "from", Path: []string{"from"}},
+		tangine.InSpec{Name: "current-state", Path: []string{"currentState"}},
 	}
 	got, evidence := IsCurrentState(ctx, backing)
 	if got != -1 {

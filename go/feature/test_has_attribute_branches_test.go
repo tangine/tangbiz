@@ -5,24 +5,24 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasAttribute_Branches(t *testing.T) {
-	attrs := toulmin.InSpec{Name: "attributes", Path: []string{"attributes"}}
+	attrs := tangine.InSpec{Name: "attributes", Path: []string{"attributes"}}
 	t.Run("NoCriterion", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("attributes", map[string]any{"plan": "pro"})
-		got, ev := HasAttribute(ctx, toulmin.Backing{attrs})
+		got, ev := HasAttribute(ctx, tangine.Backing{attrs})
 		if got != -1 || ev == nil {
 			t.Errorf("got %v, %v, want -1 with error", got, ev)
 		}
 	})
 
 	t.Run("NonMapAttributes", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("attributes", "not-a-map")
-		got, ev := HasAttribute(ctx, toulmin.Backing{attrs, &AttributeSpec{Key: "plan", Value: "pro"}})
+		got, ev := HasAttribute(ctx, tangine.Backing{attrs, &AttributeSpec{Key: "plan", Value: "pro"}})
 		if got != -1 || ev == nil {
 			t.Errorf("got %v, %v, want -1 with error", got, ev)
 		}

@@ -5,21 +5,21 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAuthenticatedRule(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("user", &testUser{ID: "u1"})
 	ctx.Set("nobody", nil)
 	tests := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 	}{
-		{"user from ctx path", toulmin.Backing{toulmin.InSpec{Name: "user", Path: []string{"user"}}}, 1},
-		{"user literal", toulmin.Backing{toulmin.InSpec{Name: "user", Value: "alice"}}, 1},
-		{"user nil", toulmin.Backing{toulmin.InSpec{Name: "user", Path: []string{"nobody"}}}, -1},
+		{"user from ctx path", tangine.Backing{tangine.InSpec{Name: "user", Path: []string{"user"}}}, 1},
+		{"user literal", tangine.Backing{tangine.InSpec{Name: "user", Value: "alice"}}, 1},
+		{"user nil", tangine.Backing{tangine.InSpec{Name: "user", Path: []string{"nobody"}}}, -1},
 		{"user missing", nil, -1},
 	}
 	for _, tt := range tests {

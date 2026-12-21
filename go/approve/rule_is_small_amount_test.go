@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsSmallAmountInputs covers every branch of IsSmallAmount: a missing or
@@ -13,27 +13,27 @@ import (
 // equal, above), the threshold from the max input (int64 literal, missing),
 // and amount read as a float64 from a ctx path.
 func TestIsSmallAmountInputs(t *testing.T) {
-	amount := toulmin.InSpec{Name: "amount", Value: int64(10000)}
+	amount := tangine.InSpec{Name: "amount", Value: int64(10000)}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"missing amount", toulmin.Backing{&ThresholdSpec{Max: 10000}}, -1, true},
-		{"non-numeric amount", toulmin.Backing{toulmin.InSpec{Name: "amount", Value: "5000"}, &ThresholdSpec{Max: 10000}}, -1, true},
-		{"spec small", toulmin.Backing{amount, &ThresholdSpec{Max: 20000}}, 1, false},
-		{"spec equal", toulmin.Backing{amount, &ThresholdSpec{Max: 10000}}, 1, false},
-		{"spec large", toulmin.Backing{amount, &ThresholdSpec{Max: 5000}}, -1, false},
-		{"max input small", toulmin.Backing{amount, toulmin.InSpec{Name: "max", Value: int64(10000)}}, 1, false},
-		{"max input large", toulmin.Backing{amount, toulmin.InSpec{Name: "max", Value: int64(9999)}}, -1, false},
-		{"max input missing", toulmin.Backing{amount}, -1, true},
-		{"amount float64 from ctx path", toulmin.Backing{
-			toulmin.InSpec{Name: "amount", Path: []string{"amount"}},
+		{"missing amount", tangine.Backing{&ThresholdSpec{Max: 10000}}, -1, true},
+		{"non-numeric amount", tangine.Backing{tangine.InSpec{Name: "amount", Value: "5000"}, &ThresholdSpec{Max: 10000}}, -1, true},
+		{"spec small", tangine.Backing{amount, &ThresholdSpec{Max: 20000}}, 1, false},
+		{"spec equal", tangine.Backing{amount, &ThresholdSpec{Max: 10000}}, 1, false},
+		{"spec large", tangine.Backing{amount, &ThresholdSpec{Max: 5000}}, -1, false},
+		{"max input small", tangine.Backing{amount, tangine.InSpec{Name: "max", Value: int64(10000)}}, 1, false},
+		{"max input large", tangine.Backing{amount, tangine.InSpec{Name: "max", Value: int64(9999)}}, -1, false},
+		{"max input missing", tangine.Backing{amount}, -1, true},
+		{"amount float64 from ctx path", tangine.Backing{
+			tangine.InSpec{Name: "amount", Path: []string{"amount"}},
 			&ThresholdSpec{Max: 10000},
 		}, 1, false},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("amount", 5000.0)
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

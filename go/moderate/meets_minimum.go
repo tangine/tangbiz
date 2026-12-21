@@ -2,9 +2,9 @@
 //ff:what meetsMinimum — compare a numeric input to a typed criterion or a named minimum
 package moderate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-func meetsMinimum[T toulmin.Spec](ctx toulmin.Context, backing toulmin.Backing, key, minimum string, limitOf func(T) float64) (float64, any) {
+func meetsMinimum[T tangine.Spec](ctx tangine.Context, backing tangine.Backing, key, minimum string, limitOf func(T) float64) (float64, any) {
 	value, err := argNum(ctx, backing, key)
 	if err != nil {
 		return -1, err

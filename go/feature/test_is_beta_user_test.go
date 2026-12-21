@@ -5,7 +5,7 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsBetaUser(t *testing.T) {
@@ -18,10 +18,10 @@ func TestIsBetaUser(t *testing.T) {
 		{"unset", map[string]any{"beta": false}, -1},
 		{"no attr", map[string]any{}, -1},
 	}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "beta", Path: []string{"attributes", "beta"}}}
+	backing := tangine.Backing{tangine.InSpec{Name: "beta", Path: []string{"attributes", "beta"}}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("attributes", tt.attr)
 			got, _ := IsBetaUser(ctx, backing)
 			if got != tt.want {

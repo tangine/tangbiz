@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func CalculateDiscount(ctx toulmin.Context, backing toulmin.Backing) error {
+func CalculateDiscount(ctx tangine.Context, backing tangine.Backing) error {
 	base, err := numArg(ctx, backing, "base-price")
 	if err != nil {
 		return err

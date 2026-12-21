@@ -5,13 +5,13 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsVerifiedUser_NonAuthor(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("author", "not-an-author")
-	got, _ := IsVerifiedUser(ctx, toulmin.Backing{toulmin.InSpec{Name: "verified", Path: []string{"author", "Verified"}}})
+	got, _ := IsVerifiedUser(ctx, tangine.Backing{tangine.InSpec{Name: "verified", Path: []string{"author", "Verified"}}})
 	if got != -1 {
 		t.Errorf("got %v, want -1", got)
 	}

@@ -5,10 +5,10 @@ package price
 import (
 	"fmt"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func CapDiscount(ctx toulmin.Context, backing toulmin.Backing) error {
+func CapDiscount(ctx tangine.Context, backing tangine.Backing) error {
 	base, err := numArg(ctx, backing, "base-price")
 	if err != nil {
 		return err

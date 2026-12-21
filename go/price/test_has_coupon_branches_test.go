@@ -5,20 +5,20 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasCoupon_Branches(t *testing.T) {
-	base := toulmin.InSpec{Name: "base-price", Path: []string{"basePrice"}}
-	coupons := toulmin.InSpec{Name: "coupons", Path: []string{"coupons"}}
+	base := tangine.InSpec{Name: "base-price", Path: []string{"basePrice"}}
+	coupons := tangine.InSpec{Name: "coupons", Path: []string{"coupons"}}
 	db := &DiscountSpec{Name: "SAVE30", Rate: 0.3}
 
 	t.Run("no discount spec or input", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("basePrice", 10000.0)
 		ctx.Set("coupons", []Coupon{{Code: "SAVE30", MinPrice: 5000}})
 
-		got, evidence := HasCoupon(ctx, toulmin.Backing{base, coupons})
+		got, evidence := HasCoupon(ctx, tangine.Backing{base, coupons})
 		if got != -1 {
 			t.Errorf("expected -1 without a discount, got %v", got)
 		}
@@ -28,32 +28,32 @@ func TestHasCoupon_Branches(t *testing.T) {
 	})
 
 	t.Run("base price wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("basePrice", "not-a-float")
 		ctx.Set("coupons", []Coupon{{Code: "SAVE30", MinPrice: 5000}})
 
-		got, _ := HasCoupon(ctx, toulmin.Backing{base, coupons, db})
+		got, _ := HasCoupon(ctx, tangine.Backing{base, coupons, db})
 		if got != -1 {
 			t.Errorf("expected -1 when basePrice is not a number, got %v", got)
 		}
 	})
 
 	t.Run("coupons wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("basePrice", 10000.0)
 		ctx.Set("coupons", "not-a-slice")
 
-		got, _ := HasCoupon(ctx, toulmin.Backing{base, coupons, db})
+		got, _ := HasCoupon(ctx, tangine.Backing{base, coupons, db})
 		if got != -1 {
 			t.Errorf("expected -1 when coupons is not a []Coupon, got %v", got)
 		}
 	})
 
 	t.Run("base price unset", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("coupons", []Coupon{{Code: "SAVE30", MinPrice: 5000}})
 
-		got, _ := HasCoupon(ctx, toulmin.Backing{base, coupons, db})
+		got, _ := HasCoupon(ctx, tangine.Backing{base, coupons, db})
 		if got != -1 {
 			t.Errorf("expected -1 when basePrice is unset, got %v", got)
 		}

@@ -5,12 +5,12 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasActivePromotion(t *testing.T) {
 	db := &DiscountSpec{Name: "blackfriday", Fixed: 5000}
-	promos := toulmin.InSpec{Name: "promotions", Path: []string{"promotions"}}
+	promos := tangine.InSpec{Name: "promotions", Path: []string{"promotions"}}
 	tests := []struct {
 		name   string
 		promos []Promotion
@@ -23,9 +23,9 @@ func TestHasActivePromotion(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("promotions", tt.promos)
-			got, _ := HasActivePromotion(ctx, toulmin.Backing{promos, db})
+			got, _ := HasActivePromotion(ctx, tangine.Backing{promos, db})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

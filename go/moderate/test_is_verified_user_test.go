@@ -5,7 +5,7 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsVerifiedUser(t *testing.T) {
@@ -17,10 +17,10 @@ func TestIsVerifiedUser(t *testing.T) {
 		{"verified", true, 1},
 		{"not verified", false, -1},
 	}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "verified", Path: []string{"author", "Verified"}}}
+	backing := tangine.Backing{tangine.InSpec{Name: "verified", Path: []string{"author", "Verified"}}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("author", &Author{Verified: tt.verified})
 			got, _ := IsVerifiedUser(ctx, backing)
 			if got != tt.want {

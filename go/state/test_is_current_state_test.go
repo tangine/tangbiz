@@ -5,13 +5,13 @@ package state
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsCurrentState(t *testing.T) {
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "from", Path: []string{"from"}},
-		toulmin.InSpec{Name: "current-state", Path: []string{"currentState"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "from", Path: []string{"from"}},
+		tangine.InSpec{Name: "current-state", Path: []string{"currentState"}},
 	}
 	tests := []struct {
 		name    string
@@ -24,7 +24,7 @@ func TestIsCurrentState(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("from", tt.from)
 			ctx.Set("currentState", tt.current)
 			got, _ := IsCurrentState(ctx, backing)

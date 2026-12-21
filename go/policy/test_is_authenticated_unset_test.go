@@ -5,12 +5,12 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAuthenticated_UserUnset(t *testing.T) {
-	ctx := toulmin.NewContext()
-	got, evidence := IsAuthenticated(ctx, toulmin.Backing{toulmin.InSpec{Name: "user", Path: []string{"user"}}})
+	ctx := tangine.NewContext()
+	got, evidence := IsAuthenticated(ctx, tangine.Backing{tangine.InSpec{Name: "user", Path: []string{"user"}}})
 	if got != -1 {
 		t.Errorf("expected -1 when user key is unset, got %v", got)
 	}

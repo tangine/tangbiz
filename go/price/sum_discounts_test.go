@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	tm "github.com/toulminhq/toulmin/go/pkg/toulmin"
+	tm "github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSumDiscountsInvalid(t *testing.T) {

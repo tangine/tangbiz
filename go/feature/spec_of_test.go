@@ -5,12 +5,12 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSpecOf(t *testing.T) {
 	rs := &RegionSpec{Region: "KR"}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "user-region", Value: "KR"}, rs}
+	backing := tangine.Backing{tangine.InSpec{Name: "user-region", Value: "KR"}, rs}
 	if got, ok := specOf[*RegionSpec](backing); !ok || got != rs {
 		t.Fatalf("found: %v, %v", got, ok)
 	}

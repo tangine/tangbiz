@@ -5,14 +5,14 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAlreadyDiscounted_Branches(t *testing.T) {
-	meta := toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}
+	meta := tangine.Backing{tangine.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}
 
 	t.Run("metadata wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("requestMetadata", "not-a-map")
 
 		got, evidence := IsAlreadyDiscounted(ctx, meta)
@@ -25,7 +25,7 @@ func TestIsAlreadyDiscounted_Branches(t *testing.T) {
 	})
 
 	t.Run("metadata unset", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 
 		got, _ := IsAlreadyDiscounted(ctx, meta)
 		if got != -1 {
@@ -34,7 +34,7 @@ func TestIsAlreadyDiscounted_Branches(t *testing.T) {
 	})
 
 	t.Run("discounted wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("requestMetadata", map[string]any{"discounted": "yes"})
 
 		got, _ := IsAlreadyDiscounted(ctx, meta)

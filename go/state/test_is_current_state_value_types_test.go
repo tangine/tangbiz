@@ -6,11 +6,11 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsCurrentState_ValueTypes(t *testing.T) {
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	cases := []struct {
 		name          string
 		from, current any
@@ -27,7 +27,7 @@ func TestIsCurrentState_ValueTypes(t *testing.T) {
 		{"bool current-state", "true", true, -1, true},
 	}
 	for _, c := range cases {
-		got, ev := IsCurrentState(ctx, toulmin.Backing{toulmin.InSpec{Name: "from", Value: c.from}, toulmin.InSpec{Name: "current-state", Value: c.current}})
+		got, ev := IsCurrentState(ctx, tangine.Backing{tangine.InSpec{Name: "from", Value: c.from}, tangine.InSpec{Name: "current-state", Value: c.current}})
 		_, isErr := ev.(error)
 		if got != c.want || isErr != c.wantErr || (!c.wantErr && ev != nil) {
 			t.Errorf("%s: got (%v, %v), want %v err=%v", c.name, got, ev, c.want, c.wantErr)

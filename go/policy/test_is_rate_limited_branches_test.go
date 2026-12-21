@@ -5,17 +5,17 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsRateLimited_Branches(t *testing.T) {
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "rate-limiter", Path: []string{"rateLimiter"}},
-		toulmin.InSpec{Name: "client-ip", Path: []string{"clientIP"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "rate-limiter", Path: []string{"rateLimiter"}},
+		tangine.InSpec{Name: "client-ip", Path: []string{"clientIP"}},
 	}
 
 	t.Run("limiter wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("clientIP", "1.2.3.4")
 		ctx.Set("rateLimiter", "not-a-limiter")
 
@@ -29,7 +29,7 @@ func TestIsRateLimited_Branches(t *testing.T) {
 	})
 
 	t.Run("limiter unset", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("clientIP", "1.2.3.4")
 
 		got, evidence := IsRateLimited(ctx, backing)
@@ -39,7 +39,7 @@ func TestIsRateLimited_Branches(t *testing.T) {
 	})
 
 	t.Run("clientIP wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		limiter := &mockLimiter{limited: map[string]bool{"1.2.3.4": true}}
 		ctx.Set("rateLimiter", limiter)
 		ctx.Set("clientIP", 12345)

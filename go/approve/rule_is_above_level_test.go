@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsAboveLevelInputs covers every branch of IsAboveLevel: a missing or
@@ -13,27 +13,27 @@ import (
 // equal, below), the minimum from the level input (int64 literal, missing),
 // and approver-level read as an int from a ctx path.
 func TestIsAboveLevelInputs(t *testing.T) {
-	lv := toulmin.InSpec{Name: "approver-level", Value: int64(3)}
+	lv := tangine.InSpec{Name: "approver-level", Value: int64(3)}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"missing approver-level", toulmin.Backing{&ApproverSpec{Level: 1}}, -1, true},
-		{"non-numeric approver-level", toulmin.Backing{toulmin.InSpec{Name: "approver-level", Value: "high"}, &ApproverSpec{Level: 1}}, -1, true},
-		{"spec above", toulmin.Backing{lv, &ApproverSpec{Level: 2}}, 1, false},
-		{"spec equal", toulmin.Backing{lv, &ApproverSpec{Level: 3}}, 1, false},
-		{"spec below", toulmin.Backing{lv, &ApproverSpec{Level: 4}}, -1, false},
-		{"level input above", toulmin.Backing{lv, toulmin.InSpec{Name: "level", Value: int64(2)}}, 1, false},
-		{"level input below", toulmin.Backing{lv, toulmin.InSpec{Name: "level", Value: int64(5)}}, -1, false},
-		{"level input missing", toulmin.Backing{lv}, -1, true},
-		{"approver-level int from ctx path", toulmin.Backing{
-			toulmin.InSpec{Name: "approver-level", Path: []string{"approverLevel"}},
-			toulmin.InSpec{Name: "level", Value: int64(5)},
+		{"missing approver-level", tangine.Backing{&ApproverSpec{Level: 1}}, -1, true},
+		{"non-numeric approver-level", tangine.Backing{tangine.InSpec{Name: "approver-level", Value: "high"}, &ApproverSpec{Level: 1}}, -1, true},
+		{"spec above", tangine.Backing{lv, &ApproverSpec{Level: 2}}, 1, false},
+		{"spec equal", tangine.Backing{lv, &ApproverSpec{Level: 3}}, 1, false},
+		{"spec below", tangine.Backing{lv, &ApproverSpec{Level: 4}}, -1, false},
+		{"level input above", tangine.Backing{lv, tangine.InSpec{Name: "level", Value: int64(2)}}, 1, false},
+		{"level input below", tangine.Backing{lv, tangine.InSpec{Name: "level", Value: int64(5)}}, -1, false},
+		{"level input missing", tangine.Backing{lv}, -1, true},
+		{"approver-level int from ctx path", tangine.Backing{
+			tangine.InSpec{Name: "approver-level", Path: []string{"approverLevel"}},
+			tangine.InSpec{Name: "level", Value: int64(5)},
 		}, 1, false},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("approverLevel", 5)
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

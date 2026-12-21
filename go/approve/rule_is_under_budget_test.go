@@ -5,33 +5,33 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsUnderBudgetInputs covers every branch of IsUnderBudget: under,
 // equal and over the remaining budget (literal and ctx path), a missing
 // amount, and a missing, mistyped or nil budget.
 func TestIsUnderBudgetInputs(t *testing.T) {
-	amount := toulmin.InSpec{Name: "amount", Value: int64(10000)}
+	amount := tangine.InSpec{Name: "amount", Value: int64(10000)}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"under", toulmin.Backing{amount, toulmin.InSpec{Name: "budget", Value: &Budget{Remaining: 20000}}}, 1, false},
-		{"equal", toulmin.Backing{amount, toulmin.InSpec{Name: "budget", Value: &Budget{Remaining: 10000}}}, 1, false},
-		{"over", toulmin.Backing{amount, toulmin.InSpec{Name: "budget", Value: &Budget{Remaining: 5000}}}, -1, false},
-		{"from ctx paths", toulmin.Backing{
-			toulmin.InSpec{Name: "amount", Path: []string{"amount"}},
-			toulmin.InSpec{Name: "budget", Path: []string{"budget"}},
+		{"under", tangine.Backing{amount, tangine.InSpec{Name: "budget", Value: &Budget{Remaining: 20000}}}, 1, false},
+		{"equal", tangine.Backing{amount, tangine.InSpec{Name: "budget", Value: &Budget{Remaining: 10000}}}, 1, false},
+		{"over", tangine.Backing{amount, tangine.InSpec{Name: "budget", Value: &Budget{Remaining: 5000}}}, -1, false},
+		{"from ctx paths", tangine.Backing{
+			tangine.InSpec{Name: "amount", Path: []string{"amount"}},
+			tangine.InSpec{Name: "budget", Path: []string{"budget"}},
 		}, 1, false},
-		{"missing amount", toulmin.Backing{toulmin.InSpec{Name: "budget", Value: &Budget{Remaining: 20000}}}, -1, true},
-		{"missing budget", toulmin.Backing{amount}, -1, true},
-		{"wrong-type budget", toulmin.Backing{amount, toulmin.InSpec{Name: "budget", Value: "not-a-budget"}}, -1, true},
-		{"nil budget", toulmin.Backing{amount, toulmin.InSpec{Name: "budget", Value: (*Budget)(nil)}}, -1, true},
+		{"missing amount", tangine.Backing{tangine.InSpec{Name: "budget", Value: &Budget{Remaining: 20000}}}, -1, true},
+		{"missing budget", tangine.Backing{amount}, -1, true},
+		{"wrong-type budget", tangine.Backing{amount, tangine.InSpec{Name: "budget", Value: "not-a-budget"}}, -1, true},
+		{"nil budget", tangine.Backing{amount, tangine.InSpec{Name: "budget", Value: (*Budget)(nil)}}, -1, true},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("amount", 5000.0)
 	ctx.Set("budget", &Budget{Remaining: 10000})
 	for _, c := range cases {

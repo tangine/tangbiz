@@ -5,11 +5,11 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsBulkOrder(t *testing.T) {
-	qty := toulmin.InSpec{Name: "quantity", Path: []string{"quantity"}}
+	qty := tangine.InSpec{Name: "quantity", Path: []string{"quantity"}}
 	tests := []struct {
 		name string
 		qty  int
@@ -22,9 +22,9 @@ func TestIsBulkOrder(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("quantity", tt.qty)
-			got, _ := IsBulkOrder(ctx, toulmin.Backing{qty, &BulkOrderSpec{MinQuantity: tt.min}})
+			got, _ := IsBulkOrder(ctx, tangine.Backing{qty, &BulkOrderSpec{MinQuantity: tt.min}})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

@@ -5,11 +5,11 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAlreadyDiscounted(t *testing.T) {
-	meta := toulmin.Backing{toulmin.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}
+	meta := tangine.Backing{tangine.InSpec{Name: "request-metadata", Path: []string{"requestMetadata"}}}
 	tests := []struct {
 		name string
 		meta map[string]any
@@ -21,7 +21,7 @@ func TestIsAlreadyDiscounted(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("requestMetadata", tt.meta)
 			got, _ := IsAlreadyDiscounted(ctx, meta)
 			if got != tt.want {

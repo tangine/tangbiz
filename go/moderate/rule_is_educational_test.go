@@ -5,12 +5,12 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsEducationalRule(t *testing.T) {
-	ctx := toulmin.NewContext()
-	in := func(v any) toulmin.Backing { return toulmin.Backing{toulmin.InSpec{Name: "channel-type", Value: v}} }
+	ctx := tangine.NewContext()
+	in := func(v any) tangine.Backing { return tangine.Backing{tangine.InSpec{Name: "channel-type", Value: v}} }
 	if v, ev := IsEducational(ctx, in("education")); v != 1 || ev != nil {
 		t.Fatalf("education: %v, %v", v, ev)
 	}

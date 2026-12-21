@@ -5,11 +5,11 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsMemberLevel(t *testing.T) {
-	in := toulmin.InSpec{Name: "membership", Path: []string{"membership"}}
+	in := tangine.InSpec{Name: "membership", Path: []string{"membership"}}
 	tests := []struct {
 		name       string
 		membership string
@@ -22,10 +22,10 @@ func TestIsMemberLevel(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("membership", tt.membership)
 			mb := &MemberSpec{Level: tt.level, Discount: &DiscountSpec{Name: tt.level, Rate: 0.1}}
-			got, _ := IsMemberLevel(ctx, toulmin.Backing{in, mb})
+			got, _ := IsMemberLevel(ctx, tangine.Backing{in, mb})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

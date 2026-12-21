@@ -2,14 +2,14 @@
 //ff:what IsSmallAmount — rule: 요청 금액(amount)이 기준 임계값 이하면 +1, 아니면 -1
 package approve
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // IsSmallAmount is a rule: +1 when amount is at or below the threshold, -1
 // otherwise. The threshold is the Max of a typed *ThresholdSpec when one is
 // attached (타입 Spec ThresholdSpec로도 받는다), else the max input. Both
-// numbers may be float64, int64 (TANGO literal) or int. A missing or
+// numbers may be float64, int64 (TANGDOWN literal) or int. A missing or
 // mistyped input is -1 with the input error as evidence.
-func IsSmallAmount(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+func IsSmallAmount(ctx tangine.Context, backing tangine.Backing) (float64, any) {
 	amount, err := numArg(ctx, backing, "amount")
 	if err != nil {
 		return -1, err

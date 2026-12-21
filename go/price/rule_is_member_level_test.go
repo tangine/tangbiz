@@ -5,7 +5,7 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsMemberLevelInputs covers every branch of IsMemberLevel: a missing
@@ -14,24 +14,24 @@ import (
 // (match with and without discount, missing level, mistyped discount).
 func TestIsMemberLevelInputs(t *testing.T) {
 	db := &DiscountSpec{Name: "gold", Rate: 0.1}
-	gold := toulmin.InSpec{Name: "membership", Path: []string{"membership"}}
+	gold := tangine.InSpec{Name: "membership", Path: []string{"membership"}}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantEv  any
 		wantErr bool
 	}{
-		{"missing membership", toulmin.Backing{&MemberSpec{Level: "gold", Discount: db}}, -1, nil, true},
-		{"spec match", toulmin.Backing{gold, &MemberSpec{Level: "gold", Discount: db}}, 1, db, false},
-		{"spec mismatch", toulmin.Backing{gold, &MemberSpec{Level: "vip", Discount: db}}, -1, nil, false},
-		{"empty membership", toulmin.Backing{toulmin.InSpec{Name: "membership", Value: ""}, toulmin.InSpec{Name: "level", Value: ""}}, -1, nil, false},
-		{"level input with discount", toulmin.Backing{gold, toulmin.InSpec{Name: "level", Value: "gold"}, toulmin.InSpec{Name: "discount", Value: db}}, 1, db, false},
-		{"level input without discount", toulmin.Backing{gold, toulmin.InSpec{Name: "level", Value: "gold"}}, 1, (*DiscountSpec)(nil), false},
-		{"level input missing", toulmin.Backing{gold}, -1, nil, true},
-		{"discount wrong type", toulmin.Backing{gold, toulmin.InSpec{Name: "level", Value: "gold"}, toulmin.InSpec{Name: "discount", Value: "gold"}}, -1, nil, true},
+		{"missing membership", tangine.Backing{&MemberSpec{Level: "gold", Discount: db}}, -1, nil, true},
+		{"spec match", tangine.Backing{gold, &MemberSpec{Level: "gold", Discount: db}}, 1, db, false},
+		{"spec mismatch", tangine.Backing{gold, &MemberSpec{Level: "vip", Discount: db}}, -1, nil, false},
+		{"empty membership", tangine.Backing{tangine.InSpec{Name: "membership", Value: ""}, tangine.InSpec{Name: "level", Value: ""}}, -1, nil, false},
+		{"level input with discount", tangine.Backing{gold, tangine.InSpec{Name: "level", Value: "gold"}, tangine.InSpec{Name: "discount", Value: db}}, 1, db, false},
+		{"level input without discount", tangine.Backing{gold, tangine.InSpec{Name: "level", Value: "gold"}}, 1, (*DiscountSpec)(nil), false},
+		{"level input missing", tangine.Backing{gold}, -1, nil, true},
+		{"discount wrong type", tangine.Backing{gold, tangine.InSpec{Name: "level", Value: "gold"}, tangine.InSpec{Name: "discount", Value: "gold"}}, -1, nil, true},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("membership", "gold")
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

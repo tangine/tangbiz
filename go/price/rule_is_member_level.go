@@ -2,7 +2,7 @@
 //ff:what IsMemberLevel — rule: 멤버십(membership)이 기준 등급과 같으면 +1(근거 할인), 아니면 -1
 package price
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // IsMemberLevel is a rule: +1 with the level's discount as evidence when
 // membership is non-empty and equals the wanted level, -1 otherwise. The
@@ -10,8 +10,8 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // is attached (타입 Spec MemberSpec로도 받는다), else the level input and
 // the optional discount input. A missing or mistyped input is -1 with the
 // input error as evidence.
-func IsMemberLevel(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	membership, err := toulmin.Arg[string](ctx, backing, "membership")
+func IsMemberLevel(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	membership, err := tangine.Arg[string](ctx, backing, "membership")
 	if err != nil {
 		return -1, err
 	}
@@ -19,9 +19,9 @@ func IsMemberLevel(ctx toulmin.Context, backing toulmin.Backing) (float64, any) 
 	var discount *DiscountSpec
 	if mb, ok := backing.Find("MemberSpec").(*MemberSpec); ok {
 		level, discount = mb.Level, mb.Discount
-	} else if level, err = toulmin.Arg[string](ctx, backing, "level"); err != nil {
+	} else if level, err = tangine.Arg[string](ctx, backing, "level"); err != nil {
 		return -1, err
-	} else if discount, err = toulmin.OptArg[*DiscountSpec](ctx, backing, "discount"); err != nil {
+	} else if discount, err = tangine.OptArg[*DiscountSpec](ctx, backing, "discount"); err != nil {
 		return -1, err
 	}
 	if membership == "" || membership != level {

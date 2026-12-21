@@ -2,7 +2,7 @@
 //ff:what IsOwner: user-id 가 resource-owner-id 와 값이 같으면 +1 (int64 5 = "5" = json.Number "5")
 package state
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // IsOwner is a rule: +1 when user-id equals resource-owner-id by value, -1
 // otherwise. Each ID may be a string, json.Number, integer or float:
@@ -11,7 +11,7 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // a string or number, gives -1 with the input error as evidence; a nil or
 // empty ID gives -1, evidence nil. OwnerSpec carries no criterion, so it is
 // accepted but not read.
-func IsOwner(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
+func IsOwner(ctx tangine.Context, backing tangine.Backing) (float64, any) {
 	userID, err := scalarArg(ctx, backing, "user-id")
 	if err != nil {
 		return -1, err

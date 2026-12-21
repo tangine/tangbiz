@@ -5,17 +5,17 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasActivePromotion_Branches(t *testing.T) {
-	promos := toulmin.InSpec{Name: "promotions", Path: []string{"promotions"}}
+	promos := tangine.InSpec{Name: "promotions", Path: []string{"promotions"}}
 
 	t.Run("no discount spec or input", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("promotions", []Promotion{{Name: "blackfriday", Active: true}})
 
-		got, evidence := HasActivePromotion(ctx, toulmin.Backing{promos})
+		got, evidence := HasActivePromotion(ctx, tangine.Backing{promos})
 		if got != -1 {
 			t.Errorf("expected -1 without a discount, got %v", got)
 		}
@@ -25,21 +25,21 @@ func TestHasActivePromotion_Branches(t *testing.T) {
 	})
 
 	t.Run("promotions wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("promotions", "not-a-slice")
 
 		db := &DiscountSpec{Name: "blackfriday", Fixed: 5000}
-		got, _ := HasActivePromotion(ctx, toulmin.Backing{promos, db})
+		got, _ := HasActivePromotion(ctx, tangine.Backing{promos, db})
 		if got != -1 {
 			t.Errorf("expected -1 when promotions is not a []Promotion, got %v", got)
 		}
 	})
 
 	t.Run("promotions unset", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 
 		db := &DiscountSpec{Name: "blackfriday", Fixed: 5000}
-		got, _ := HasActivePromotion(ctx, toulmin.Backing{promos, db})
+		got, _ := HasActivePromotion(ctx, tangine.Backing{promos, db})
 		if got != -1 {
 			t.Errorf("expected -1 when promotions is unset, got %v", got)
 		}

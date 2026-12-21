@@ -5,7 +5,7 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestHasActivePromotionInputs covers every branch of HasActivePromotion: an
@@ -14,21 +14,21 @@ import (
 // missing discount or promotions.
 func TestHasActivePromotionInputs(t *testing.T) {
 	db := &DiscountSpec{Name: "blackfriday", Fixed: 5000}
-	promos := toulmin.InSpec{Name: "promotions", Path: []string{"promotions"}}
+	promos := tangine.InSpec{Name: "promotions", Path: []string{"promotions"}}
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantEv  any
 		wantErr bool
 	}{
-		{"typed spec active", toulmin.Backing{promos, db}, 1, db, false},
-		{"discount input active", toulmin.Backing{promos, toulmin.InSpec{Name: "discount", Value: db}}, 1, db, false},
-		{"not active", toulmin.Backing{promos, &DiscountSpec{Name: "summer"}}, -1, nil, false},
-		{"missing discount", toulmin.Backing{promos}, -1, nil, true},
-		{"missing promotions", toulmin.Backing{db}, -1, nil, true},
+		{"typed spec active", tangine.Backing{promos, db}, 1, db, false},
+		{"discount input active", tangine.Backing{promos, tangine.InSpec{Name: "discount", Value: db}}, 1, db, false},
+		{"not active", tangine.Backing{promos, &DiscountSpec{Name: "summer"}}, -1, nil, false},
+		{"missing discount", tangine.Backing{promos}, -1, nil, true},
+		{"missing promotions", tangine.Backing{db}, -1, nil, true},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("promotions", []Promotion{{Name: "summer", Active: false}, {Name: "blackfriday", Active: true}})
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

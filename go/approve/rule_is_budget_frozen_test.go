@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestIsBudgetFrozenInputs covers every branch of IsBudgetFrozen: frozen and
@@ -14,18 +14,18 @@ import (
 func TestIsBudgetFrozenInputs(t *testing.T) {
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
-		{"frozen", toulmin.Backing{toulmin.InSpec{Name: "budget", Value: &Budget{Frozen: true}}}, 1, false},
-		{"not frozen", toulmin.Backing{toulmin.InSpec{Name: "budget", Value: &Budget{}}}, -1, false},
-		{"frozen from ctx path", toulmin.Backing{toulmin.InSpec{Name: "budget", Path: []string{"budget"}}}, 1, false},
+		{"frozen", tangine.Backing{tangine.InSpec{Name: "budget", Value: &Budget{Frozen: true}}}, 1, false},
+		{"not frozen", tangine.Backing{tangine.InSpec{Name: "budget", Value: &Budget{}}}, -1, false},
+		{"frozen from ctx path", tangine.Backing{tangine.InSpec{Name: "budget", Path: []string{"budget"}}}, 1, false},
 		{"missing", nil, -1, true},
-		{"wrong type", toulmin.Backing{toulmin.InSpec{Name: "budget", Value: "not-a-budget"}}, -1, true},
-		{"nil budget", toulmin.Backing{toulmin.InSpec{Name: "budget", Value: (*Budget)(nil)}}, -1, true},
+		{"wrong type", tangine.Backing{tangine.InSpec{Name: "budget", Value: "not-a-budget"}}, -1, true},
+		{"nil budget", tangine.Backing{tangine.InSpec{Name: "budget", Value: (*Budget)(nil)}}, -1, true},
 	}
-	ctx := toulmin.NewContext()
+	ctx := tangine.NewContext()
 	ctx.Set("budget", &Budget{Frozen: true})
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {

@@ -5,24 +5,24 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsTrustedUser_Branches(t *testing.T) {
-	score := toulmin.InSpec{Name: "trust-score", Path: []string{"author", "TrustScore"}}
+	score := tangine.InSpec{Name: "trust-score", Path: []string{"author", "TrustScore"}}
 	t.Run("NoCriterion", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("author", &Author{TrustScore: 0.95})
-		got, ev := IsTrustedUser(ctx, toulmin.Backing{score})
+		got, ev := IsTrustedUser(ctx, tangine.Backing{score})
 		if got != -1 || ev == nil {
 			t.Errorf("got %v, %v, want -1 with error", got, ev)
 		}
 	})
 
 	t.Run("NonAuthor", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("author", "not-an-author")
-		got, ev := IsTrustedUser(ctx, toulmin.Backing{score, &TrustScoreSpec{MinScore: 0.9}})
+		got, ev := IsTrustedUser(ctx, tangine.Backing{score, &TrustScoreSpec{MinScore: 0.9}})
 		if got != -1 || ev == nil {
 			t.Errorf("got %v, %v, want -1 with error", got, ev)
 		}

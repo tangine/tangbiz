@@ -2,11 +2,11 @@
 //ff:what IsAdultChannel — rule: 입력 age-gated 가 true 면 +1, 아니면 -1
 package moderate
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // IsAdultChannel is a rule: +1 when the input age-gated is true, -1
 // otherwise. age-gated is optional — missing counts as false (evidence nil);
 // a non-bool value is -1 with the input error as evidence.
-func IsAdultChannel(ctx toulmin.Context, backing toulmin.Backing) (float64, any) {
-	return matchesInput(ctx, backing, toulmin.OptArg[bool], "age-gated", true)
+func IsAdultChannel(ctx tangine.Context, backing tangine.Backing) (float64, any) {
+	return matchesInput(ctx, backing, tangine.OptArg[bool], "age-gated", true)
 }

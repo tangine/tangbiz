@@ -6,12 +6,12 @@ import (
 	"math"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestArgNum(t *testing.T) {
-	ctx := toulmin.NewContext()
-	in := func(v any) toulmin.Backing { return toulmin.Backing{toulmin.InSpec{Name: "n", Value: v}} }
+	ctx := tangine.NewContext()
+	in := func(v any) tangine.Backing { return tangine.Backing{tangine.InSpec{Name: "n", Value: v}} }
 	if got, err := argNum(ctx, in(0.25), "n"); err != nil || got != 0.25 {
 		t.Fatalf("float64: %v, %v", got, err)
 	}

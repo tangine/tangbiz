@@ -5,7 +5,7 @@ package moderate
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasMinPosts(t *testing.T) {
@@ -20,9 +20,9 @@ func TestHasMinPosts(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("author", &Author{PostCount: tt.count})
-			backing := toulmin.Backing{toulmin.InSpec{Name: "post-count", Path: []string{"author", "PostCount"}}, &MinPostsSpec{MinPosts: tt.min}}
+			backing := tangine.Backing{tangine.InSpec{Name: "post-count", Path: []string{"author", "PostCount"}}, &MinPostsSpec{MinPosts: tt.min}}
 			got, _ := HasMinPosts(ctx, backing)
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)

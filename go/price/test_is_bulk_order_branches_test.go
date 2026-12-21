@@ -5,17 +5,17 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsBulkOrder_Branches(t *testing.T) {
-	qty := toulmin.InSpec{Name: "quantity", Path: []string{"quantity"}}
+	qty := tangine.InSpec{Name: "quantity", Path: []string{"quantity"}}
 
 	t.Run("no bulk spec or min-quantity input", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("quantity", 100)
 
-		got, evidence := IsBulkOrder(ctx, toulmin.Backing{qty})
+		got, evidence := IsBulkOrder(ctx, tangine.Backing{qty})
 		if got != -1 {
 			t.Errorf("expected -1 without a minimum, got %v", got)
 		}
@@ -25,19 +25,19 @@ func TestIsBulkOrder_Branches(t *testing.T) {
 	})
 
 	t.Run("quantity wrong type", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("quantity", "not-an-int")
 
-		got, _ := IsBulkOrder(ctx, toulmin.Backing{qty, &BulkOrderSpec{MinQuantity: 50}})
+		got, _ := IsBulkOrder(ctx, tangine.Backing{qty, &BulkOrderSpec{MinQuantity: 50}})
 		if got != -1 {
 			t.Errorf("expected -1 when quantity is not a number, got %v", got)
 		}
 	})
 
 	t.Run("quantity unset", func(t *testing.T) {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 
-		got, _ := IsBulkOrder(ctx, toulmin.Backing{qty, &BulkOrderSpec{MinQuantity: 50}})
+		got, _ := IsBulkOrder(ctx, tangine.Backing{qty, &BulkOrderSpec{MinQuantity: 50}})
 		if got != -1 {
 			t.Errorf("expected -1 when quantity is unset, got %v", got)
 		}

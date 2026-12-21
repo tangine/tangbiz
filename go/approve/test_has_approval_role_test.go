@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasApprovalRole(t *testing.T) {
@@ -21,10 +21,10 @@ func TestHasApprovalRole(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			ab := &ApproverSpec{Role: tt.role}
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("approverRole", tt.have)
-			in := toulmin.InSpec{Name: "approver-role", Path: []string{"approverRole"}}
-			got, _ := HasApprovalRole(ctx, toulmin.Backing{in, ab})
+			in := tangine.InSpec{Name: "approver-role", Path: []string{"approverRole"}}
+			got, _ := HasApprovalRole(ctx, tangine.Backing{in, ab})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

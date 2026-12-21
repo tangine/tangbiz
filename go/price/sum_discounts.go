@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func SumDiscounts(ctx toulmin.Context, backing toulmin.Backing) error {
-	items, err := toulmin.Arg[[]any](ctx, backing, "items")
+func SumDiscounts(ctx tangine.Context, backing tangine.Backing) error {
+	items, err := tangine.Arg[[]any](ctx, backing, "items")
 	if err != nil {
 		return err
 	}

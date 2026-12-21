@@ -5,7 +5,7 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsInternalStaff(t *testing.T) {
@@ -18,10 +18,10 @@ func TestIsInternalStaff(t *testing.T) {
 		{"unset", map[string]any{"internal": false}, -1},
 		{"no attr", map[string]any{}, -1},
 	}
-	backing := toulmin.Backing{toulmin.InSpec{Name: "internal", Path: []string{"attributes", "internal"}}}
+	backing := tangine.Backing{tangine.InSpec{Name: "internal", Path: []string{"attributes", "internal"}}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("attributes", tt.attr)
 			got, _ := IsInternalStaff(ctx, backing)
 			if got != tt.want {

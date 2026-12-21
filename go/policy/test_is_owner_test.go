@@ -5,15 +5,15 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsOwner(t *testing.T) {
-	backing := toulmin.Backing{
+	backing := tangine.Backing{
 		&OwnerSpec{},
-		toulmin.InSpec{Name: "user", Path: []string{"user"}},
-		toulmin.InSpec{Name: "user-id", Path: []string{"userID"}},
-		toulmin.InSpec{Name: "resource-owner", Path: []string{"resourceOwner"}},
+		tangine.InSpec{Name: "user", Path: []string{"user"}},
+		tangine.InSpec{Name: "user-id", Path: []string{"userID"}},
+		tangine.InSpec{Name: "resource-owner", Path: []string{"resourceOwner"}},
 	}
 	tests := []struct {
 		name          string
@@ -28,7 +28,7 @@ func TestIsOwner(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("user", tt.user)
 			ctx.Set("userID", tt.userID)
 			ctx.Set("resourceOwner", tt.resourceOwner)

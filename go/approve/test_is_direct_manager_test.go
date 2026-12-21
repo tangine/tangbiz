@@ -5,15 +5,15 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsDirectManager(t *testing.T) {
 	org := &mockOrgTree{managers: map[string]string{"emp-1": "mgr-1"}}
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "org-tree", Path: []string{"orgTree"}},
-		toulmin.InSpec{Name: "approver-id", Path: []string{"approverID"}},
-		toulmin.InSpec{Name: "requester-id", Path: []string{"requesterID"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "org-tree", Path: []string{"orgTree"}},
+		tangine.InSpec{Name: "approver-id", Path: []string{"approverID"}},
+		tangine.InSpec{Name: "requester-id", Path: []string{"requesterID"}},
 	}
 	tests := []struct {
 		name     string
@@ -25,7 +25,7 @@ func TestIsDirectManager(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("requesterID", "emp-1")
 			ctx.Set("approverID", tt.approver.ID)
 			ctx.Set("orgTree", org)

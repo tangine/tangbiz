@@ -5,14 +5,14 @@ package price
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestHasCoupon(t *testing.T) {
 	db := &DiscountSpec{Name: "SAVE30", Rate: 0.3}
-	backing := toulmin.Backing{
-		toulmin.InSpec{Name: "base-price", Path: []string{"basePrice"}},
-		toulmin.InSpec{Name: "coupons", Path: []string{"coupons"}},
+	backing := tangine.Backing{
+		tangine.InSpec{Name: "base-price", Path: []string{"basePrice"}},
+		tangine.InSpec{Name: "coupons", Path: []string{"coupons"}},
 		db,
 	}
 	tests := []struct {
@@ -27,7 +27,7 @@ func TestHasCoupon(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("basePrice", tt.base)
 			ctx.Set("coupons", tt.coupons)
 			got, _ := HasCoupon(ctx, backing)

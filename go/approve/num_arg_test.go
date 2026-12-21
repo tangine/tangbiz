@@ -6,7 +6,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // TestNumArg covers every branch of numArg: a missing input, each accepted
@@ -14,22 +14,22 @@ import (
 func TestNumArg(t *testing.T) {
 	cases := []struct {
 		name    string
-		backing toulmin.Backing
+		backing tangine.Backing
 		want    float64
 		wantErr bool
 	}{
 		{"missing", nil, 0, true},
-		{"float64", toulmin.Backing{toulmin.InSpec{Name: "n", Value: 1.5}}, 1.5, false},
-		{"int64", toulmin.Backing{toulmin.InSpec{Name: "n", Value: int64(7)}}, 7, false},
-		{"int", toulmin.Backing{toulmin.InSpec{Name: "n", Value: 3}}, 3, false},
-		{"nil", toulmin.Backing{toulmin.InSpec{Name: "n", Value: nil}}, 0, true},
-		{"string", toulmin.Backing{toulmin.InSpec{Name: "n", Value: "5"}}, 0, true},
-		{"NaN", toulmin.Backing{toulmin.InSpec{Name: "n", Value: math.NaN()}}, 0, true},
-		{"+Inf", toulmin.Backing{toulmin.InSpec{Name: "n", Value: math.Inf(1)}}, 0, true},
+		{"float64", tangine.Backing{tangine.InSpec{Name: "n", Value: 1.5}}, 1.5, false},
+		{"int64", tangine.Backing{tangine.InSpec{Name: "n", Value: int64(7)}}, 7, false},
+		{"int", tangine.Backing{tangine.InSpec{Name: "n", Value: 3}}, 3, false},
+		{"nil", tangine.Backing{tangine.InSpec{Name: "n", Value: nil}}, 0, true},
+		{"string", tangine.Backing{tangine.InSpec{Name: "n", Value: "5"}}, 0, true},
+		{"NaN", tangine.Backing{tangine.InSpec{Name: "n", Value: math.NaN()}}, 0, true},
+		{"+Inf", tangine.Backing{tangine.InSpec{Name: "n", Value: math.Inf(1)}}, 0, true},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			got, err := numArg(toulmin.NewContext(), c.backing, "n")
+			got, err := numArg(tangine.NewContext(), c.backing, "n")
 			if (err != nil) != c.wantErr {
 				t.Fatalf("err = %v, wantErr %v", err, c.wantErr)
 			}

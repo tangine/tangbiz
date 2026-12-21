@@ -5,7 +5,7 @@ package approve
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsSmallAmount(t *testing.T) {
@@ -21,10 +21,10 @@ func TestIsSmallAmount(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("amount", tt.amount)
-			in := toulmin.InSpec{Name: "amount", Path: []string{"amount"}}
-			got, _ := IsSmallAmount(ctx, toulmin.Backing{in, &ThresholdSpec{Max: tt.threshold}})
+			in := tangine.InSpec{Name: "amount", Path: []string{"amount"}}
+			got, _ := IsSmallAmount(ctx, tangine.Backing{in, &ThresholdSpec{Max: tt.threshold}})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}

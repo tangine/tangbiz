@@ -5,12 +5,12 @@ package feature
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsLegacyBrowser_NonMapAttributes(t *testing.T) {
-	backing := toulmin.Backing{toulmin.InSpec{Name: "legacy-browser", Path: []string{"attributes", "legacy_browser"}}}
-	ctx := toulmin.NewContext()
+	backing := tangine.Backing{tangine.InSpec{Name: "legacy-browser", Path: []string{"attributes", "legacy_browser"}}}
+	ctx := tangine.NewContext()
 	ctx.Set("attributes", "not-a-map")
 	if got, ev := IsLegacyBrowser(ctx, backing); got != -1 || ev != nil {
 		t.Errorf("non-map: got %v, %v, want -1, nil", got, ev)

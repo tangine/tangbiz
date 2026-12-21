@@ -5,7 +5,7 @@ package policy
 import (
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestIsAuthenticated(t *testing.T) {
@@ -19,9 +19,9 @@ func TestIsAuthenticated(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			ctx := toulmin.NewContext()
+			ctx := tangine.NewContext()
 			ctx.Set("user", tt.user)
-			got, _ := IsAuthenticated(ctx, toulmin.Backing{toulmin.InSpec{Name: "user", Path: []string{"user"}}})
+			got, _ := IsAuthenticated(ctx, tangine.Backing{tangine.InSpec{Name: "user", Path: []string{"user"}}})
 			if got != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}
