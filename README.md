@@ -1,6 +1,6 @@
 # tangbiz
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangbiz/releases)
+[![version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/tangine/tangbiz/releases)
 
 Go로 작성한 TANGDOWN 앱의 업무 규칙과 계산을 제공합니다. 호스트가 근거를 제공하고 마크다운 업무에서 어느 규칙을 평가하고 언제 계산할지 정합니다.
 
