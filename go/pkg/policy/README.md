@@ -1,6 +1,6 @@
 # policy
 
-[실행 가능한 TANGDOWN 업무](../../tangdown/bizdemo/Policy.tangdown.md)
+[실행 가능한 TANGDOWN 업무](../../../tangdown/bizdemo/Policy.tangdown.md)
 
 호스트가 인증한 신원과 역할을 전달합니다. 호출자가 결과를 HTTP 응답으로 변환합니다.
 

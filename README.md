@@ -8,15 +8,15 @@ Go로 작성한 TANGDOWN 앱의 업무 규칙과 계산을 제공합니다. 호�
 
 [Price.tangdown.md](tangdown/bizdemo/Price.tangdown.md)는 쿠폰, 회원 할인, 프로모션을 함께 적용합니다. 10만 원 주문에 20% 쿠폰과 회원 할인 10%를 적용하면 총 3만 원이 할인됩니다. 할인 한도가 2만 5천 원이면 결제액은 7만 5천 원입니다. [TestPriceOrder](go/testdata/bizdemo_test.go)의 `cap` 사례를 참조하세요.
 
-주문마다 새 맥락을 만들고 적용 가능한 쿠폰을 전달하세요. 쿠폰 규칙은 최소 구매 금액을 검사합니다. 처리 순서는 예제에, 개별 함수는 [price](go/price/)에 있습니다.
+주문마다 새 맥락을 만들고 적용 가능한 쿠폰을 전달하세요. 쿠폰 규칙은 최소 구매 금액을 검사합니다. 처리 순서는 예제에, 개별 함수는 [price](go/pkg/price/)에 있습니다.
 
 | 예제 | Go 패키지 |
 | --- | --- |
-| [결재](tangdown/bizdemo/Approve.tangdown.md) | [approve](go/approve/) |
-| [기능 접근](tangdown/bizdemo/Feature.tangdown.md) | [feature](go/feature/) |
-| [콘텐츠 검토](tangdown/bizdemo/Moderate.tangdown.md) | [moderate](go/moderate/) |
-| [정책](tangdown/bizdemo/Policy.tangdown.md) | [policy](go/policy/) |
-| [상태 전이](tangdown/bizdemo/State.tangdown.md) | [state](go/state/) |
+| [결재](tangdown/bizdemo/Approve.tangdown.md) | [approve](go/pkg/approve/) |
+| [기능 접근](tangdown/bizdemo/Feature.tangdown.md) | [feature](go/pkg/feature/) |
+| [콘텐츠 검토](tangdown/bizdemo/Moderate.tangdown.md) | [moderate](go/pkg/moderate/) |
+| [정책](tangdown/bizdemo/Policy.tangdown.md) | [policy](go/pkg/policy/) |
+| [상태 전이](tangdown/bizdemo/State.tangdown.md) | [state](go/pkg/state/) |
 
 ## Go 테스트
 

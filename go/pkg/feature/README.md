@@ -1,6 +1,6 @@
 # feature
 
-[실행 가능한 TANGDOWN 업무](../../tangdown/bizdemo/Feature.tangdown.md)
+[실행 가능한 TANGDOWN 업무](../../../tangdown/bizdemo/Feature.tangdown.md)
 
 베타 회원 여부와 구형 브라우저 감지 결과를 근거로 전달합니다. 예제는 정적 플래그를 선언합니다.
 

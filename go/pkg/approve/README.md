@@ -1,6 +1,6 @@
 # approve
 
-[실행 가능한 TANGDOWN 업무](../../tangdown/bizdemo/Approve.tangdown.md)
+[실행 가능한 TANGDOWN 업무](../../../tangdown/bizdemo/Approve.tangdown.md)
 
 예산에 앞서 관리자 역할을 확인합니다. 최고경영자는 `HasApprovalRole`의 `role`에 `ceo`를 지정해 확인합니다.
 

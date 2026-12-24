@@ -1,6 +1,6 @@
 # price
 
-[실행 가능한 TANGDOWN 업무](../../tangdown/bizdemo/Price.tangdown.md)
+[실행 가능한 TANGDOWN 업무](../../../tangdown/bizdemo/Price.tangdown.md)
 
 각 할인을 따로 평가해 거부한 할인에는 null을 전달합니다. 적용액을 합산하되 주문 금액이나 양수로 설정한 한도를 넘지 않도록 합니다. 예제 호출 전 쿠폰을 코드로 걸러 냅니다.
 

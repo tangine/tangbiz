@@ -1,6 +1,6 @@
 # state
 
-[실행 가능한 TANGDOWN 업무](../../tangdown/bizdemo/State.tangdown.md)
+[실행 가능한 TANGDOWN 업무](../../../tangdown/bizdemo/State.tangdown.md)
 
 예제는 다음 상태를 반환합니다. 전이를 저장할 때는 호출자가 현재 상태를 다시 확인해야 합니다. 동적 등록과 다이어그램 생성은 예제에서 다루지 않습니다.
 
