@@ -3,10 +3,10 @@ package bizdemo
 import (
 	"testing"
 
-	"github.com/tangine/tangbiz/go/approve"
-	"github.com/tangine/tangbiz/go/price"
-	service "github.com/tangine/tangstd/go/errors"
-	"github.com/tangine/tangweb/go/response"
+	"github.com/tangine/tangbiz/go/pkg/approve"
+	"github.com/tangine/tangbiz/go/pkg/price"
+	service "github.com/tangine/tangstd/go/pkg/errors"
+	"github.com/tangine/tangweb/go/pkg/response"
 	tm "github.com/tangine/tangine/go/pkg/tangine"
 )
 
